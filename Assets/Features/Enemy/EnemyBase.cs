@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Entity.Fsm;
+using Extension;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,8 +17,10 @@ namespace Entity {
 		protected IState _stateModule => _stateMatch[State];
 		
 		//==================================================|| Fields	
+		private const float _viewRange = 10f;
+		private const float _viewAngle = 40f;
+		private const float _viewHeight = 2.2f;
 		[SerializeField] private List<Point> _points;
-		[SerializeField] private float _speed;
 		
 		protected virtual IReadOnlyDictionary<State, IState> _stateMatch { get; } = new Dictionary<State, IState>() {
 			{ State.Patrol, new Patrol()},
@@ -36,6 +40,15 @@ namespace Entity {
 			Debug.Log($"Enter {State}");
 			module.Enter(this, prev);
 		}
+
+		private void Check() {
+			var view = transform.rotation * Vector3.forward;
+			var diff = transform.position - InGameManager.Instance.Player.transform.position;
+			var mag = diff.ToVec2().magnitude;
+			if (mag > _viewRange) return;
+			var angle = Math.Abs(Vector2.SignedAngle(view, diff));
+			
+		}
 		
 		//==================================================|| Unity Logics	
 		private void Start() {
@@ -46,6 +59,7 @@ namespace Entity {
 		}
 
 		private void Update() {
+			Debug.Log(Agent.speed);
 			_stateModule.Update(this);
 		}
 	}
