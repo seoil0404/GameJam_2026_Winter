@@ -17,11 +17,14 @@
       },
       "hash": "81542a7e86292b5c4c21b1782c5af23b567f45ce"
     },
-    "com.merry-yellow.code-assist": {
-      "version": "file:com.merry-yellow.code-assist",
+    "com.unity.ai.navigation": {
+      "version": "2.0.17",
       "depth": 0,
-      "source": "embedded",
-      "dependencies": {}
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.ai": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
     },
     "com.unity.burst": {
       "version": "2.0.0",
@@ -182,6 +185,14 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
+    "com.unity.textmeshpro": {
+      "version": "5.0.0",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0"
+      }
+    },
     "com.unity.ugui": {
       "version": "2.7.0",
       "depth": 0,
@@ -190,6 +201,16 @@
         "com.unity.modules.ui": "1.0.0",
         "com.unity.modules.imgui": "1.0.0"
       }
+    },
+    "com.wata.utility-pack": {
+      "version": "https://github.com/wata548/watas-utilitypack.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.textmeshpro": "3.0.6",
+        "com.unity.nuget.newtonsoft-json": "2.0.0"
+      },
+      "hash": "3c73bbf3e4e5ca50ae64cc82722abe73ac3b2fea"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
