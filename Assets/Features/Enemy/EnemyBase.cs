@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Entity.Fsm;
 using Extension;
@@ -16,6 +17,9 @@ namespace Entity {
 		protected IState _stateModule => _stateMatch[State];
 		
 		//==================================================|| Fields	
+		private const float _viewRange = 10f;
+		private const float _viewAngle = 40f;
+		private const float _viewHeight = 2.2f;
 		[SerializeField] private List<Point> _points;
 		
 		protected virtual IReadOnlyDictionary<State, IState> _stateMatch { get; } = new Dictionary<State, IState>() {
@@ -38,10 +42,12 @@ namespace Entity {
 		}
 
 		private void Check() {
-			var view = (transform.rotation * Vector3.forward).ToVec2();
-			var position = transform.position; //player pos
-			var diff = transform.position - position;
-			var mag = position.x * Vector2.Angle(view, diff);
+			var view = transform.rotation * Vector3.forward;
+			var diff = transform.position - InGameManager.Instance.Player.transform.position;
+			var mag = diff.ToVec2().magnitude;
+			if (mag > _viewRange) return;
+			var angle = Math.Abs(Vector2.SignedAngle(view, diff));
+			
 		}
 		
 		//==================================================|| Unity Logics	
