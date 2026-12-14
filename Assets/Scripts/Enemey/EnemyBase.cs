@@ -29,15 +29,20 @@ namespace Entity {
 			if (!_stateMatch.TryGetValue(pState, out var module))
 				return;
 
+			Debug.Log($"End {State}");
 			_stateModule.Exit(this, pState);
 			var prev = State;
 			State = pState;
+			Debug.Log($"Enter {State}");
 			module.Enter(this, prev);
 		}
 		
 		//==================================================|| Unity Logics	
 		private void Start() {
 			Agent = GetComponent<NavMeshAgent>();
+			foreach (var (_, state) in _stateMatch) {
+				state.Init(this);
+			}
 		}
 
 		private void Update() {

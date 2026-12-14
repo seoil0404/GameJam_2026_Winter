@@ -7,7 +7,7 @@ namespace Entity.Fsm {
 		
 		public void Init(EnemyBase pTarget) { }
 		public void Update(EnemyBase pTarget) {
-			if (Time.time - _in <= _duration) {
+			if (Time.time - _in >= _duration) {
 				pTarget.ChangeState(State.Patrol);
 				return;
 			}
