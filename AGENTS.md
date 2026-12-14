@@ -47,3 +47,7 @@
     보고한다.
 -   MCP 연결 실패 시 적절한 대체 방법을 활용하고 이를 보고한다.
 -   수행하지 않은 작업을 완료했다고 보고하지 않는다.
+<!-- UNITY CODE ASSIST INSTRUCTIONS START -->
+- Project name: GameJam_2026_Winter
+- Unity version: Unity 6000.7.0f1
+<!-- UNITY CODE ASSIST INSTRUCTIONS END -->
