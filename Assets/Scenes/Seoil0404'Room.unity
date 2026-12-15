@@ -508,6 +508,10 @@ PrefabInstance:
       value: Player.Root
       objectReference: {fileID: 0}
     - target: {fileID: 3285699134536944854, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
+      propertyPath: _jumpForce
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3285699134536944854, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: _crouchingSpeed
       value: 0.75
       objectReference: {fileID: 0}

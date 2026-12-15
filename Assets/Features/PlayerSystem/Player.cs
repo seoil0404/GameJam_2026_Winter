@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(CapsuleCollider))]
 [RequireComponent(typeof(EntityAnimatorController))]
 public class Player : MonoBehaviour {
 
@@ -21,8 +22,10 @@ public class Player : MonoBehaviour {
 	private float _jumpForce;
 
 	private Rigidbody _rigidbody;
+	private CapsuleCollider _collider;
 	private EntityAnimatorController _animatorController;
 
+	private float _colliderRadius;
 	private Vector2 _inputDirection;
 	private Vector3 _previousPosition;
 
@@ -37,28 +40,46 @@ public class Player : MonoBehaviour {
 
 	public Vector3 PhysicalVelocity { get; private set; }
 
+	public bool IsOnGround {
+
+		get {
+
+			var startPosition = transform.position + Vector3.up * _colliderRadius;	
+			Ray ray = new(startPosition, Vector3.down);
+
+			return Physics.SphereCast(ray, _colliderRadius, out var hit, 0.01f);
+
+		}
+
+	}
+
 	//======================================================================| Unity Methods
 
 	private void Awake() {
 
 		InGameManager.Instance.Player = this;
 
+		_collider = GetComponent<CapsuleCollider>();
 		_rigidbody = GetComponent<Rigidbody>();
 		_animatorController = GetComponent<EntityAnimatorController>();
+
+	}
+
+	private void Start() {
 
 		_animatorController.InitializeSpeeds(
 			_crouchingSpeed,
 			_walkingSpeed,
 			_sprintingSpeed
 		);
-
-	}
-
-	private void Start() {
+		
+		_colliderRadius = _collider.radius;
 		_previousPosition = _rigidbody.position;
+
 	}
 
 	private void Update() {
+		print(IsOnGround);
 		UpdateInput();
 	}
 
@@ -73,6 +94,11 @@ public class Player : MonoBehaviour {
 
 		if (Input.GetKeyDown(KeyCode.C))
 			IsCrouching = !IsCrouching;
+
+		if (Input.GetKeyDown(KeyCode.Space)) {
+			if (IsCrouching) IsCrouching = false;
+			if (IsOnGround) Jump();
+		}
 
 		IsSprinting = Input.GetKey(KeyCode.LeftShift) && !IsCrouching;
 
@@ -120,7 +146,12 @@ public class Player : MonoBehaviour {
 			_rigidbody.linearVelocity.y,
 			_inputDirection.y * speed
 		);
+		
+	}
 
+	private void Jump() {
+		_animatorController.Jump();
+		_rigidbody.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
 	}
 
 }

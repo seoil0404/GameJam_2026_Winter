@@ -10,6 +10,7 @@ public class EntityAnimatorController : MonoBehaviour {
 	private static readonly int _walkingHash = Animator.StringToHash("Walking");
 	private static readonly int _sprintingHash = Animator.StringToHash("Sprinting");
 	private static readonly int _crouchingHash = Animator.StringToHash("Crouching");
+	private static readonly int _jumpHash = Animator.StringToHash("Jump");
 
 	[SerializeField]
 	private Animator _targetAnimator;
@@ -179,6 +180,10 @@ public class EntityAnimatorController : MonoBehaviour {
 			Time.deltaTime / duration
 		);
 
+	}
+
+	public void Jump() {
+		_targetAnimator.SetTrigger(_jumpHash);
 	}
 
 }
