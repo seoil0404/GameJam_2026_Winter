@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -17,6 +18,8 @@ namespace Entity.Fsm {
 		public void Update(EnemyBase pTarget) {
 			var agent = pTarget.Agent;
 			if (agent.remainingDistance >= _trashHold) {
+				if (agent.velocity.magnitude < 0.1f) 
+					SetNext(pTarget);
 				return;
 			}
 			
@@ -31,6 +34,11 @@ namespace Entity.Fsm {
 			}
 		}
 
+		/*public void Set(int pIdx, Point pPoint) {
+			_idx = pIdx;
+			_lastPos = pPoint.transform.position;
+		}*/
+		
 		public void Enter(EnemyBase pTarget, State pPrev) {
 			SetNext(pTarget);
 			pTarget.Agent.speed = _speed;
