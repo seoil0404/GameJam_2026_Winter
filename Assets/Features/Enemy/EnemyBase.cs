@@ -153,7 +153,7 @@ namespace Entity {
 		private void OnDrawGizmos() {
 
 			if (_setting == null) return;
-			var middle = transform.forward.ToVec2();
+			var middle = transform.forward.ToVector2WithoutY();
 			var outer = new Vector2(
 				Mathf.Cos(1.5f * _setting.ViewAngle * Mathf.Deg2Rad),
 				Mathf.Sin(1.5f * _setting.ViewAngle * Mathf.Deg2Rad)
