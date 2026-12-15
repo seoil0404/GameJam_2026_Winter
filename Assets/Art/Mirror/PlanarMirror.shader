@@ -1,83 +1,188 @@
-Shader "GameJam/Planar Mirror"
-{
-    Properties
-    {
-        _SilverTint("Silver tint (linear)", Vector) = (0.93, 0.95, 0.96, 1)
-        _Roughness("Roughness", Range(0, 1)) = 0.015
-        [HideInInspector] _PlanarReflection("Planar reflection", 2D) = "black" {}
-        [HideInInspector] _PlanarValid("Planar reflection valid", Float) = 0
-    }
+Shader "GameJam/Planar Mirror" {
 
-    SubShader
-    {
-        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
+	Properties {
+		_SilverTint("Silver tint (linear)", Vector) = (0.93, 0.95, 0.96, 1)
+		_Roughness("Roughness", Range(0, 1)) = 0.015
+		[HideInInspector] _PlanarReflection("Planar reflection", 2D) = "black" {}
+		[HideInInspector] _PlanarValid("Planar reflection valid", Float) = 0
+	}
 
-        UsePass "Universal Render Pipeline/Lit/DepthOnly"
-        UsePass "Universal Render Pipeline/Lit/DepthNormals"
+	HLSLINCLUDE
 
-        Pass
-        {
-            Name "Mirror"
-            Tags { "LightMode"="UniversalForwardOnly" }
-            Cull Back
-            ZWrite On
+	#pragma target 4.5
 
-            HLSLPROGRAM
-            #pragma target 3.5
-            #pragma vertex Vert
-            #pragma fragment Frag
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+	#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
+	#include "Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl"
+	#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/SpaceTransforms.hlsl"
 
-            TEXTURE2D(_PlanarReflection);
-            SAMPLER(sampler_PlanarReflection);
+	TEXTURE2D(_PlanarReflection);
+	SAMPLER(sampler_PlanarReflection);
 
-            CBUFFER_START(UnityPerMaterial)
-                float4 _SilverTint;
-                float4x4 _PlanarViewProjection;
-                float _Roughness;
-                float _PlanarValid;
-            CBUFFER_END
+	CBUFFER_START(UnityPerMaterial)
+		float4 _SilverTint;
+		float4x4 _PlanarViewProjection;
+		float _Roughness;
+		float _PlanarValid;
+	CBUFFER_END
 
-            struct Attributes
-            {
-                float3 positionOS : POSITION;
-                float3 normalOS : NORMAL;
-            };
+	struct Attributes {
+		float3 positionOS : POSITION;
+		float3 normalOS : NORMAL;
+	};
 
-            struct Varyings
-            {
-                float4 positionCS : SV_POSITION;
-                float3 positionWS : TEXCOORD0;
-                half3 normalWS : TEXCOORD1;
-            };
+	struct Varyings {
+		float4 positionCS : SV_POSITION;
+		float3 positionRWS : TEXCOORD0;
+		float3 normalWS : TEXCOORD1;
+	};
 
-            Varyings Vert(Attributes input)
-            {
-                Varyings output;
-                output.positionWS = TransformObjectToWorld(input.positionOS);
-                output.positionCS = TransformWorldToHClip(output.positionWS);
-                output.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                return output;
-            }
+	Varyings Vert(Attributes input) {
 
-            half4 Frag(Varyings input) : SV_Target
-            {
-                if (_PlanarValid > 0.5)
-                {
-                    float4 projected = mul(_PlanarViewProjection, float4(input.positionWS, 1));
-                    float2 uv = projected.xy / projected.w * 0.5 + 0.5;
-                    #if UNITY_UV_STARTS_AT_TOP
-                    uv.y = 1 - uv.y;
-                    #endif
-                    return half4(SAMPLE_TEXTURE2D(_PlanarReflection, sampler_PlanarReflection, uv).rgb * _SilverTint.rgb, 1);
-                }
+		Varyings output;
 
-                half3 direction = reflect(-GetWorldSpaceNormalizeViewDir(input.positionWS), normalize(input.normalWS));
-                half3 environment = GlossyEnvironmentReflection(direction, input.positionWS, _Roughness, 1, true);
-                return half4(environment * _SilverTint.rgb, 1);
-            }
-            ENDHLSL
-        }
-    }
+		output.positionRWS = TransformObjectToWorld(input.positionOS);
+		output.positionCS = TransformWorldToHClip(output.positionRWS);
+		output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+
+		return output;
+
+	}
+
+	float4 Frag(Varyings input) : SV_Target {
+
+		if (_PlanarValid > 0.5) {
+
+			float3 positionWS = GetAbsolutePositionWS(input.positionRWS);
+
+			float4 projected = mul(
+				_PlanarViewProjection,
+				float4(positionWS, 1.0)
+			);
+
+			if (projected.w > 0.00001) {
+
+				float2 uv = projected.xy / projected.w * 0.5 + 0.5;
+
+				#if UNITY_UV_STARTS_AT_TOP
+					uv.y = 1.0 - uv.y;
+				#endif
+
+				if (all(uv >= 0.0) && all(uv <= 1.0)) {
+
+					float3 reflection = SAMPLE_TEXTURE2D(
+						_PlanarReflection,
+						sampler_PlanarReflection,
+						uv
+					).rgb;
+
+					return float4(reflection * _SilverTint.rgb, 1.0);
+
+				}
+
+			}
+
+		}
+
+		float3 viewDirection = GetWorldSpaceNormalizeViewDir(input.positionRWS);
+
+		float3 reflectionDirection = reflect(
+			-viewDirection,
+			normalize(input.normalWS)
+		);
+
+		float mipLevel = saturate(_Roughness) * 5.0;
+
+		float3 environment = SampleSkyTexture(
+			reflectionDirection,
+			mipLevel,
+			0
+		).rgb;
+
+		environment *= GetCurrentExposureMultiplier();
+
+		return float4(environment * _SilverTint.rgb, 1.0);
+
+	}
+
+	ENDHLSL
+
+	SubShader {
+
+		Tags {
+			"RenderType" = "HDUnlitShader"
+			"RenderPipeline" = "HDRenderPipeline"
+			"Queue" = "Geometry"
+		}
+
+		Pass {
+
+			Name "DepthForwardOnly"
+			Tags { "LightMode" = "DepthForwardOnly" }
+
+			Cull Back
+			ZWrite On
+			ZTest LEqual
+
+			Stencil {
+				WriteMask 8
+				Ref 0
+				Comp Always
+				Pass Replace
+			}
+
+			HLSLPROGRAM
+
+			#pragma vertex DepthVert
+			#pragma fragment DepthFrag
+			#pragma multi_compile_fragment _ WRITE_MSAA_DEPTH
+
+			float4 DepthVert(Attributes input) : SV_POSITION {
+				return TransformObjectToHClip(input.positionOS);
+			}
+
+			#if defined(WRITE_MSAA_DEPTH)
+
+				float4 DepthFrag(float4 positionCS : SV_POSITION) : SV_Target {
+					return float4(positionCS.zzz, 1.0);
+				}
+
+			#else
+
+				void DepthFrag() {}
+
+			#endif
+
+			ENDHLSL
+
+		}
+
+		Pass {
+
+			Name "ForwardOnly"
+			Tags { "LightMode" = "ForwardOnly" }
+
+			Cull Back
+			ZWrite On
+			ZTest LEqual
+
+			Stencil {
+				WriteMask 3
+				Ref 0
+				Comp Always
+				Pass Replace
+			}
+
+			HLSLPROGRAM
+
+			#pragma vertex Vert
+			#pragma fragment Frag
+
+			ENDHLSL
+
+		}
+
+	}
+
+	Fallback Off
+
 }
