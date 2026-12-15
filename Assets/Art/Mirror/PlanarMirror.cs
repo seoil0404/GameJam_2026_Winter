@@ -6,15 +6,22 @@ using UnityEngine.Rendering.HighDefinition;
 
 [ExecuteAlways]
 [DisallowMultipleComponent]
-public sealed class PlanarMirror : MonoBehaviour {
+public sealed class PlanarMirror : PlanarMirrorRenderer {
 	[SerializeField] private MeshRenderer faceA;
 	[SerializeField] private MeshRenderer faceB;
+
+	protected override MeshRenderer SelectFace(bool front) {
+		return faceA && faceB ? (front ? faceA : faceB) : null;
+	}
+}
+
+public abstract class PlanarMirrorRenderer : MonoBehaviour {
 	[SerializeField, Range(1, MaxBounces)] private int reflectionBounces = 2;
 	[SerializeField, Range(0.25f, 2f)] private float resolutionScale = 1f;
 
 	private const int MaxBounces = 5;
 	private const int SecondaryPassBudget = 20;
-	[NoAutoStaticsCleanup] private static readonly List<PlanarMirror> Mirrors = new();
+	[NoAutoStaticsCleanup] private static readonly List<PlanarMirrorRenderer> Mirrors = new();
 	private static bool _isRenderingMirrors;
 	private static readonly int ReflectionTexture = Shader.PropertyToID("_PlanarReflection");
 	private static readonly int ReflectionMatrix = Shader.PropertyToID("_PlanarViewProjection");
@@ -39,16 +46,19 @@ public sealed class PlanarMirror : MonoBehaviour {
 	private sealed class ReflectionPass {
 		public Camera Camera;
 		public RenderTexture Texture;
-		public readonly List<(PlanarMirror Mirror, Binding Previous)> SavedBindings = new();
+		public readonly List<(PlanarMirrorRenderer Mirror, Binding Previous)> SavedBindings = new();
 	}
 
-	private void OnEnable() {
+	protected abstract MeshRenderer SelectFace(bool front);
+	protected virtual bool UseReflectionMipmaps => false;
+
+	protected void OnEnable() {
 		if (Mirrors.Count == 0)
 			RenderPipelineManager.beginCameraRendering += RenderMirrors;
 		Mirrors.Add(this);
 	}
 
-	private void OnDisable() {
+	protected void OnDisable() {
 		Mirrors.Remove(this);
 		if (Mirrors.Count == 0)
 			RenderPipelineManager.beginCameraRendering -= RenderMirrors;
@@ -68,7 +78,7 @@ public sealed class PlanarMirror : MonoBehaviour {
 			Matrix4x4 projection = source.projectionMatrix;
 			int budget = SecondaryPassBudget;
 			Plane[] frustum = GeometryUtility.CalculateFrustumPlanes(source);
-			foreach (PlanarMirror mirror in Mirrors) {
+			foreach (PlanarMirrorRenderer mirror in Mirrors) {
 				int bounces = Mathf.Clamp(mirror.reflectionBounces, 1, MaxBounces);
 				mirror.RemoveExpiredCameras();
 				mirror.RenderReflection(source, source, frustum, projection, 0, bounces, ref budget);
@@ -81,15 +91,14 @@ public sealed class PlanarMirror : MonoBehaviour {
 
 	private void RenderReflection(Camera viewCamera, Camera source, Plane[] frustum, Matrix4x4 projection,
 		int depth, int remaining, ref int budget) {
-		if (!faceA || !faceB) {
-			ApplyBinding(default);
-			return;
-		}
-
 		Vector3 forward = transform.forward;
 		Vector3 eye = source.transform.position;
 		bool front = Vector3.Dot(eye - transform.position, forward) < 0f;
-		MeshRenderer face = front ? faceA : faceB;
+		MeshRenderer face = SelectFace(front);
+		if (!face) {
+			ApplyBinding(default);
+			return;
+		}
 		Vector3 normal = front ? -forward : forward;
 		Vector3 point = face.bounds.center;
 		if (!face.enabled || (source.cullingMask & (1 << face.gameObject.layer)) == 0 ||
@@ -130,7 +139,7 @@ public sealed class PlanarMirror : MonoBehaviour {
 
 		Plane[] reflectedFrustum = remaining > 1 ? GeometryUtility.CalculateFrustumPlanes(reflectionCamera) : null;
 		try {
-			foreach (PlanarMirror other in Mirrors) {
+			foreach (PlanarMirrorRenderer other in Mirrors) {
 				pass.SavedBindings.Add((other, other.binding));
 				if (other != this && remaining > 1 && budget > 0)
 					other.RenderReflection(viewCamera, reflectionCamera, reflectedFrustum, projection, depth + 1, remaining - 1, ref budget);
@@ -138,6 +147,8 @@ public sealed class PlanarMirror : MonoBehaviour {
 					other.ApplyBinding(default);
 			}
 			RenderPipeline.SubmitRenderRequest(reflectionCamera, request);
+			if (pass.Texture.useMipMap)
+				pass.Texture.GenerateMips();
 		}
 		finally {
 			foreach (var (mirror, previous) in pass.SavedBindings)
@@ -164,7 +175,9 @@ public sealed class PlanarMirror : MonoBehaviour {
 			pass.Texture = new RenderTexture(width, height, 24, RenderTextureFormat.DefaultHDR) {
 				name = "Planar Mirror Reflection",
 				hideFlags = HideFlags.HideAndDontSave,
-				filterMode = FilterMode.Bilinear,
+				useMipMap = UseReflectionMipmaps,
+				autoGenerateMips = false,
+				filterMode = UseReflectionMipmaps ? FilterMode.Trilinear : FilterMode.Bilinear,
 				wrapMode = TextureWrapMode.Clamp
 			};
 			pass.Texture.Create();

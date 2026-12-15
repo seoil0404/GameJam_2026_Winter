@@ -3,6 +3,8 @@ Shader "GameJam/Planar Mirror" {
 	Properties {
 		_SilverTint("Silver tint (linear)", Vector) = (0.93, 0.95, 0.96, 1)
 		_Roughness("Roughness", Range(0, 1)) = 0.015
+		[Toggle(_MIRROR_WEATHERING)] _UseWeathering("Use baked weathering", Float) = 0
+		_WeatheringMap("Silver tint (RGB) and roughness (A)", 2D) = "white" {}
 		[HideInInspector] _PlanarReflection("Planar reflection", 2D) = "black" {}
 		[HideInInspector] _PlanarValid("Planar reflection valid", Float) = 0
 	}
@@ -17,23 +19,28 @@ Shader "GameJam/Planar Mirror" {
 
 	TEXTURE2D(_PlanarReflection);
 	SAMPLER(sampler_PlanarReflection);
+	TEXTURE2D(_WeatheringMap);
+	SAMPLER(sampler_WeatheringMap);
 
 	CBUFFER_START(UnityPerMaterial)
 		float4 _SilverTint;
 		float4x4 _PlanarViewProjection;
 		float _Roughness;
 		float _PlanarValid;
+		float _UseWeathering;
 	CBUFFER_END
 
 	struct Attributes {
 		float3 positionOS : POSITION;
 		float3 normalOS : NORMAL;
+		float2 uv : TEXCOORD0;
 	};
 
 	struct Varyings {
 		float4 positionCS : SV_POSITION;
 		float3 positionRWS : TEXCOORD0;
 		float3 normalWS : TEXCOORD1;
+		float2 uv : TEXCOORD2;
 	};
 
 	Varyings Vert(Attributes input) {
@@ -43,12 +50,21 @@ Shader "GameJam/Planar Mirror" {
 		output.positionRWS = TransformObjectToWorld(input.positionOS);
 		output.positionCS = TransformWorldToHClip(output.positionRWS);
 		output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+		output.uv = input.uv;
 
 		return output;
 
 	}
 
 	float4 Frag(Varyings input) : SV_Target {
+
+		float3 silverTint = _SilverTint.rgb;
+		float surfaceRoughness = _Roughness;
+		#ifdef _MIRROR_WEATHERING
+			float4 weathering = SAMPLE_TEXTURE2D(_WeatheringMap, sampler_WeatheringMap, input.uv);
+			silverTint *= weathering.rgb;
+			surfaceRoughness = weathering.a;
+		#endif
 
 		if (_PlanarValid > 0.5) {
 
@@ -69,13 +85,16 @@ Shader "GameJam/Planar Mirror" {
 
 				if (all(uv >= 0.0) && all(uv <= 1.0)) {
 
-					float3 reflection = SAMPLE_TEXTURE2D(
-						_PlanarReflection,
-						sampler_PlanarReflection,
-						uv
-					).rgb;
+					#ifdef _MIRROR_WEATHERING
+						uint reflectionWidth, reflectionHeight;
+						_PlanarReflection.GetDimensions(reflectionWidth, reflectionHeight);
+						float mip = log2(1.0 + surfaceRoughness * surfaceRoughness * reflectionHeight * 0.3);
+						float3 reflection = SAMPLE_TEXTURE2D_LOD(_PlanarReflection, sampler_PlanarReflection, uv, mip).rgb;
+					#else
+						float3 reflection = SAMPLE_TEXTURE2D(_PlanarReflection, sampler_PlanarReflection, uv).rgb;
+					#endif
 
-					return float4(reflection * _SilverTint.rgb, 1.0);
+					return float4(reflection * silverTint, 1.0);
 
 				}
 
@@ -90,7 +109,7 @@ Shader "GameJam/Planar Mirror" {
 			normalize(input.normalWS)
 		);
 
-		float mipLevel = saturate(_Roughness) * 5.0;
+		float mipLevel = saturate(surfaceRoughness) * 5.0;
 
 		float3 environment = SampleSkyTexture(
 			reflectionDirection,
@@ -100,7 +119,7 @@ Shader "GameJam/Planar Mirror" {
 
 		environment *= GetCurrentExposureMultiplier();
 
-		return float4(environment * _SilverTint.rgb, 1.0);
+		return float4(environment * silverTint, 1.0);
 
 	}
 
@@ -176,6 +195,7 @@ Shader "GameJam/Planar Mirror" {
 
 			#pragma vertex Vert
 			#pragma fragment Frag
+			#pragma shader_feature_local_fragment _MIRROR_WEATHERING
 
 			ENDHLSL
 
