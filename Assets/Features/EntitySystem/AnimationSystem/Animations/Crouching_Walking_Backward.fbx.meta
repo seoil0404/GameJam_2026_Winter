@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: be67501bd495b8b4b9373b00e166c1cd
+guid: d67a45b06da67194b8405d3596d57550
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -32,25 +32,25 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Idel
+      name: Crouching_Walking_Backward
       takeName: mixamo.com
       internalID: -203655887218126122
       firstFrame: 0
-      lastFrame: 595
+      lastFrame: 64
       wrapMode: 0
-      orientationOffsetY: 0
+      orientationOffsetY: -43
       level: 0
-      cycleOffset: 0
+      cycleOffset: 0.62
       loop: 0
       hasAdditiveReferencePose: 0
       loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 1
       loopBlendPositionY: 1
-      loopBlendPositionXZ: 1
+      loopBlendPositionXZ: 0
       keepOriginalOrientation: 0
       keepOriginalPositionY: 1
-      keepOriginalPositionXZ: 0
+      keepOriginalPositionXZ: 1
       heightFromFeet: 0
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
