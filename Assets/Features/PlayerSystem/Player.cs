@@ -105,7 +105,7 @@ public class Player : MonoBehaviour {
 
 		if (Input.GetKeyDown(KeyCode.Space)) {
 			if (IsCrouching) IsCrouching = false;
-			if (IsOnGround) Jump();
+			else if (IsOnGround) Jump();
 		}
 
 		IsSprinting = Input.GetKey(KeyCode.LeftShift) && !IsCrouching;
