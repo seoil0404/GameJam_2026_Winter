@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [DefaultExecutionOrder(100)]
@@ -11,6 +12,8 @@ public class EntityAnimatorController : MonoBehaviour {
 	private static readonly int _sprintingHash = Animator.StringToHash("Sprinting");
 	private static readonly int _crouchingHash = Animator.StringToHash("Crouching");
 	private static readonly int _jumpHash = Animator.StringToHash("Jump");
+	private static readonly int _onGroundHash = Animator.StringToHash("OnGround");
+	private static readonly int _dropHash = Animator.StringToHash("Drop");
 
 	[SerializeField]
 	private Animator _targetAnimator;
@@ -36,7 +39,9 @@ public class EntityAnimatorController : MonoBehaviour {
 	private float _currentWalkingFactor;
 	private float _currentSprintingFactor;
 	private float _currentCrouchingFactor;
-
+	
+	private bool _wasOnGround = true;
+	private bool _isJumping = false;
 	private Vector2 _currentDirection = Vector2.down;
 
 	//======================================================================| Properties
@@ -45,6 +50,7 @@ public class EntityAnimatorController : MonoBehaviour {
 	public Vector3 StaringDirection { get; set; } = Vector3.forward;
 
 	public bool IsCrouching { get; set; }
+	public bool IsOnGround { get; set; }
 
 	public float CrouchingSpeed { get; private set; }
 	public float WalkingSpeed { get; private set; }
@@ -73,6 +79,7 @@ public class EntityAnimatorController : MonoBehaviour {
 		UpdateDirection();
 		UpdateMovementStatus();
 		UpdateCrouchingStatus();
+		UpdateFlyingStatus();
 	}
 
 	//======================================================================| Methods
@@ -169,6 +176,26 @@ public class EntityAnimatorController : MonoBehaviour {
 
 	}
 
+	private void UpdateFlyingStatus() {
+
+		if (_wasOnGround && !IsOnGround) {
+
+			if (!_isJumping)
+				_targetAnimator.SetTrigger(_dropHash);
+
+		}
+
+		if (!_wasOnGround && IsOnGround)
+			_isJumping = false;
+
+		_targetAnimator.SetBool(_onGroundHash, IsOnGround);
+
+		_wasOnGround = IsOnGround;
+
+	}
+
+
+
 	private static float MoveFactor(float current, float target, float duration) {
 
 		if (duration <= 0f)
@@ -183,7 +210,13 @@ public class EntityAnimatorController : MonoBehaviour {
 	}
 
 	public void Jump() {
+
+		_isJumping = true;
+		IsOnGround = false;
+
+		_targetAnimator.ResetTrigger(_dropHash);
 		_targetAnimator.SetTrigger(_jumpHash);
+
 	}
 
 }
