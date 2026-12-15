@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -23,11 +24,13 @@ public class Player : MonoBehaviour {
 
 	private Rigidbody _rigidbody;
 	private CapsuleCollider _collider;
+	private PlayerCameraHolder _cameraHolder;
 	private EntityAnimatorController _animatorController;
 
-	private float _colliderRadius;
 	private Vector2 _inputDirection;
 	private Vector3 _previousPosition;
+	
+	private float _yaw;
 
 	//======================================================================| Properties
 
@@ -44,10 +47,13 @@ public class Player : MonoBehaviour {
 
 		get {
 
-			var startPosition = transform.position + Vector3.up * _colliderRadius;	
-			Ray ray = new(startPosition, Vector3.down);
+			var bounds = _collider.bounds;
+			var radius = Mathf.Min(bounds.extents.x, bounds.extents.z) * 0.9f;
 
-			return Physics.SphereCast(ray, _colliderRadius, out var hit, 0.01f);
+			var origin = bounds.center;
+			origin.y = bounds.min.y + radius + 0.05f;
+
+			return Physics.SphereCast(origin, radius, Vector3.down, out _, 0.075f);
 
 		}
 
@@ -61,31 +67,33 @@ public class Player : MonoBehaviour {
 
 		_collider = GetComponent<CapsuleCollider>();
 		_rigidbody = GetComponent<Rigidbody>();
+		_cameraHolder = GetComponentInChildren<PlayerCameraHolder>();
 		_animatorController = GetComponent<EntityAnimatorController>();
 
 	}
 
 	private void Start() {
-
+	
 		_animatorController.InitializeSpeeds(
 			_crouchingSpeed,
 			_walkingSpeed,
 			_sprintingSpeed
 		);
 		
-		_colliderRadius = _collider.radius;
+		_yaw = _rigidbody.rotation.eulerAngles.y;
 		_previousPosition = _rigidbody.position;
 
 	}
 
 	private void Update() {
-		print(IsOnGround);
+		HorizontalCameraMovement();
 		UpdateInput();
 	}
 
 	private void FixedUpdate() {
 		UpdatePhysicalVelocity();
 		UpdateMovement();
+		UpdateFlying();
 	}
 
 	//======================================================================| Methods
@@ -141,17 +149,35 @@ public class Player : MonoBehaviour {
 				? _sprintingSpeed
 				: _walkingSpeed;
 
-		_rigidbody.linearVelocity = new Vector3(
-			_inputDirection.x * speed,
-			_rigidbody.linearVelocity.y,
-			_inputDirection.y * speed
+		var rotation = Quaternion.Euler(0f, _yaw, 0f);
+		var direction = rotation * new Vector3(
+			_inputDirection.x,
+			0f,
+			_inputDirection.y
 		);
-		
+
+		_rigidbody.MoveRotation(rotation);
+
+		_rigidbody.linearVelocity = new Vector3(
+			direction.x * speed,
+			_rigidbody.linearVelocity.y,
+			direction.z * speed
+		);
+
 	}
 
 	private void Jump() {
 		_animatorController.Jump();
 		_rigidbody.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+	}
+
+	private void UpdateFlying() {
+		_animatorController.IsOnGround = IsOnGround;
+	}
+
+	private void HorizontalCameraMovement() {
+		_yaw += Input.GetAxisRaw("Mouse X") * _cameraHolder.CameraSpeed;
+		_yaw = Mathf.Repeat(_yaw, 360f);
 	}
 
 }
