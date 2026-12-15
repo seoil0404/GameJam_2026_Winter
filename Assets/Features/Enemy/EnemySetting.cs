@@ -10,5 +10,7 @@ namespace Entity {
 		[field:SerializeField] public float ViewHeight { get; private set; }= 2.2f;
 		[field:SerializeField] public float DebutDescreaseDelay { get; private set; }= 2f;
 		[field:SerializeField] public float DebutDescreaseSpeed { get; private set; }= 0.15f;
+		[field:SerializeField] public float ReactionDuration { get; private set; }= 0.15f;
+		[field:SerializeField] public AnimationCurve ReactionHeadGraph { get; private set; }
 	}
 }
