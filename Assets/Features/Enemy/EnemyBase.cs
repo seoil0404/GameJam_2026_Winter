@@ -161,8 +161,8 @@ namespace Entity {
 			
 			var position = transform.position;
 
-			var physicalVelocity = 
-				(position - _prevPos) / Time.fixedDeltaTime;
+			var physicalVelocity = Agent.velocity.ToVector2WithoutY();
+				//(position - _prevPos) / Time.fixedDeltaTime;
 
 			_prevPos = position;
 
