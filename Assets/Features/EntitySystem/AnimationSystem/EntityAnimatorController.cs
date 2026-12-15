@@ -1,51 +1,71 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(100)]
 public class EntityAnimatorController : MonoBehaviour {
 
 	//======================================================================| Fields
 
+	private static readonly int _directionXHash = Animator.StringToHash("DirectionX");
+	private static readonly int _directionZHash = Animator.StringToHash("DirectionZ");
+	private static readonly int _walkingHash = Animator.StringToHash("Walking");
+	private static readonly int _sprintingHash = Animator.StringToHash("Sprinting");
+	private static readonly int _crouchingHash = Animator.StringToHash("Crouching");
+
 	[SerializeField]
 	private Animator _targetAnimator;
 
-	[SerializeField]
+	[SerializeField, Min(0f)]
 	private float _standToWalkingDuration = 0.25f;
 
-	[SerializeField]
+	[SerializeField, Min(0f)]
 	private float _walkingToSprintingDuration = 0.25f;
 
-	[SerializeField]
+	[SerializeField, Min(0f)]
 	private float _crouchingDownDuration = 0.2f;
 
-	[SerializeField]
+	[SerializeField, Min(0f)]
 	private float _crouchingUpDuration = 0.15f;
+
+	[SerializeField, Min(0f)]
+	private float _movementThreshold = 0.01f;
+
+	[SerializeField, Min(0f)]
+	private float _directionTransitionDuration = 0.15f;
 
 	private float _currentWalkingFactor;
 	private float _currentSprintingFactor;
 	private float _currentCrouchingFactor;
 
+	private Vector2 _currentDirection = Vector2.down;
+
 	//======================================================================| Properties
 
-	/// <summary>
-	/// (X, Y, Z) => (X, Z)
-	/// </summary>
-	public Vector2 HorizontalVelocity { get; set; } = Vector2.zero;
+	public Vector2 HorizontalVelocity { get; set; }
 	public Vector3 StaringDirection { get; set; } = Vector3.forward;
-	public bool IsCrouching { get; set; } = false;
 
-	[field: SerializeField]
-	public float CrouchingSpeed { get; set; }
+	public bool IsCrouching { get; set; }
 
-	[field: SerializeField]
-	public float WalkingSpeed { get; set; }
-
-	[field: SerializeField]
-	public float SprintingSpeed { get; set; }
+	public float CrouchingSpeed { get; private set; }
+	public float WalkingSpeed { get; private set; }
+	public float SprintingSpeed { get; private set; }
 
 	//======================================================================| Unity Methods
 
-	private void Start() {
+	private void Awake() {
+
+		if (_targetAnimator == null)
+			_targetAnimator = GetComponentInChildren<Animator>();
+
+		if (_targetAnimator == null) {
+			Debug.LogError("Animator not found.", this);
+			enabled = false;
+			return;
+		}
+
 		_targetAnimator.applyRootMotion = false;
 		_targetAnimator.animatePhysics = false;
+		_targetAnimator.updateMode = AnimatorUpdateMode.Normal;
+
 	}
 
 	private void Update() {
@@ -56,18 +76,32 @@ public class EntityAnimatorController : MonoBehaviour {
 
 	//======================================================================| Methods
 
-	public void InitializeSpeeds(float crouchingSpeed, float walkingSpeed, float sprintingSpeed) {
+	public void InitializeSpeeds(
+		float crouchingSpeed,
+		float walkingSpeed,
+		float sprintingSpeed
+	) {
 		CrouchingSpeed = crouchingSpeed;
 		WalkingSpeed = walkingSpeed;
 		SprintingSpeed = sprintingSpeed;
 	}
 
 	private void UpdateDirection() {
-			
-		var horizontalDirection = HorizontalVelocity.normalized;
-		
-		_targetAnimator.SetFloat(Animator.StringToHash("DirectionX"), horizontalDirection.x);
-		_targetAnimator.SetFloat(Animator.StringToHash("DirectionZ"), horizontalDirection.y);
+
+		var targetDirection = HorizontalVelocity.sqrMagnitude > _movementThreshold * _movementThreshold
+			? HorizontalVelocity.normalized
+			: Vector2.zero;
+
+		_currentDirection = _directionTransitionDuration <= 0f
+			? targetDirection
+			: Vector2.MoveTowards(
+				_currentDirection,
+				targetDirection,
+				Time.deltaTime / _directionTransitionDuration
+			);
+
+		_targetAnimator.SetFloat(_directionXHash, _currentDirection.x);
+		_targetAnimator.SetFloat(_directionZHash, _currentDirection.y);
 
 	}
 
@@ -75,49 +109,75 @@ public class EntityAnimatorController : MonoBehaviour {
 
 		var horizontalSpeed = HorizontalVelocity.magnitude;
 
-		var walkingSpeed = Mathf.InverseLerp(
+		if (horizontalSpeed < _movementThreshold)
+			horizontalSpeed = 0f;
+
+		var targetWalkingSpeed = IsCrouching
+			? CrouchingSpeed
+			: WalkingSpeed;
+
+		var walkingFactor = Mathf.InverseLerp(
 			0f,
-			IsCrouching ? CrouchingSpeed : WalkingSpeed,
+			targetWalkingSpeed * 0.98f,
 			horizontalSpeed
 		);
 
-		var sprintingSpeed = Mathf.InverseLerp(
-			WalkingSpeed,
-			SprintingSpeed,
-			horizontalSpeed
-		);
+		var sprintingFactor = IsCrouching
+			? 0f
+			: Mathf.InverseLerp(
+				WalkingSpeed,
+				SprintingSpeed * 0.98f,
+				horizontalSpeed
+			);
 
-		_currentWalkingFactor = Mathf.MoveTowards(
+		_currentWalkingFactor = MoveFactor(
 			_currentWalkingFactor,
-			walkingSpeed,
-			Time.deltaTime / _standToWalkingDuration
+			walkingFactor,
+			_standToWalkingDuration
 		);
 
-		_currentSprintingFactor = Mathf.MoveTowards(
+		_currentSprintingFactor = MoveFactor(
 			_currentSprintingFactor,
-			sprintingSpeed,
-			Time.deltaTime / _walkingToSprintingDuration
+			sprintingFactor,
+			_walkingToSprintingDuration
 		);
 
-		_targetAnimator.SetFloat(Animator.StringToHash("Walking"), _currentWalkingFactor);
-		_targetAnimator.SetFloat(Animator.StringToHash("Sprinting"), _currentSprintingFactor);
+		_targetAnimator.SetFloat(_walkingHash, _currentWalkingFactor);
+		_targetAnimator.SetFloat(_sprintingHash, _currentSprintingFactor);
 
 	}
 
 	private void UpdateCrouchingStatus() {
 
-		var crouching = IsCrouching ? 1f : 0f;
-		
-		_currentCrouchingFactor = Mathf.MoveTowards(
+		var crouchingFactor = IsCrouching ? 1f : 0f;
+
+		var duration = IsCrouching
+			? _crouchingDownDuration
+			: _crouchingUpDuration;
+
+		_currentCrouchingFactor = MoveFactor(
 			_currentCrouchingFactor,
-			crouching,
-			Time.deltaTime / (_currentCrouchingFactor < crouching
-				? _crouchingDownDuration
-				: _crouchingUpDuration
-			)
+			crouchingFactor,
+			duration
 		);
 
-		_targetAnimator.SetFloat(Animator.StringToHash("Crouching"), _currentCrouchingFactor);
+		_targetAnimator.SetFloat(
+			_crouchingHash,
+			_currentCrouchingFactor
+		);
+
+	}
+
+	private static float MoveFactor(float current, float target, float duration) {
+
+		if (duration <= 0f)
+			return target;
+
+		return Mathf.MoveTowards(
+			current,
+			target,
+			Time.deltaTime / duration
+		);
 
 	}
 
