@@ -55,7 +55,8 @@ Material:
     - _QueueOffset: 0
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
-    - _Thickness: 0.03
+    - _Thickness: 0.04
+    - _WritesColor: 1
     m_Colors:
     - _Color: {r: 1, g: 0.3456748, b: 0, a: 1}
   m_BuildTextureStacks: []

@@ -8,7 +8,7 @@ namespace Features.Interactable {
 		private InteractableObject _object;
 		private void Update() {
 			SelectUpdate();
-			InteractionButton.Instance.Show(_object != null);
+			UIManager.Instance.Interaction.Show(_object != null);
 
 			if (_object == null) return;
 			Debug.Log(_object.KeyCode);

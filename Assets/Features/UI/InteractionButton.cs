@@ -2,8 +2,7 @@ using Extension;
 using UnityEngine;
 
 namespace Features.UI {
-	public class InteractionButton: MonoSingleton<InteractionButton> {
-		protected override bool IsNarrowSingleton => true;
+	public class InteractionButton: MonoBehaviour {
 		[SerializeField] private GameObject _infoShower;
 
 		public void Show(bool pValue) {
