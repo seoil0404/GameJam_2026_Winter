@@ -1,7 +1,7 @@
 using Extension;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody)]
+[RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(EntityAnimatorController))]
 public class Player : MonoBehaviour {
 
