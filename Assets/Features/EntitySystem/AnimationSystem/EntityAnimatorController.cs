@@ -21,10 +21,10 @@ public class EntityAnimatorController : MonoBehaviour {
 	private float _walkingToSprintingDuration = 0.25f;
 
 	[SerializeField, Min(0f)]
-	private float _crouchingDownDuration = 0.2f;
+	private float _crouchingDownDuration = 0.7f;
 
 	[SerializeField, Min(0f)]
-	private float _crouchingUpDuration = 0.15f;
+	private float _crouchingUpDuration = 0.4f;
 
 	[SerializeField, Min(0f)]
 	private float _movementThreshold = 0.01f;

@@ -51,8 +51,8 @@ MonoBehaviour:
   _targetAnimator: {fileID: 9139249590453738859}
   _standToWalkingDuration: 0.25
   _walkingToSprintingDuration: 0.25
-  _crouchingDownDuration: 0.2
-  _crouchingUpDuration: 0.15
+  _crouchingDownDuration: 0.7
+  _crouchingUpDuration: 0.4
   _movementThreshold: 0.01
   _directionTransitionDuration: 0.15
 --- !u!114 &3285699134536944854
