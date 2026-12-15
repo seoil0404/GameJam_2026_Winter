@@ -1,3 +1,4 @@
+using Extension;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody)]
@@ -7,7 +8,6 @@ public class Player : MonoBehaviour {
 	//======================================================================| Fields
 
 	public const float Height = 1.7f;
-	public bool IsCrouching => false;
 
 	[SerializeField]
 	private float _crouchingSpeed;
@@ -42,6 +42,7 @@ public class Player : MonoBehaviour {
 	//======================================================================| Unity Methods
 
 	private void Awake() {
+		InGameManager.Instance.Player = this;
 		_rigidbody = GetComponent<Rigidbody>();
 		_animatorController = GetComponent<EntityAnimatorController>();
 		_cameraHolder = GetComponentInChildren<PlayerCameraHolder>();
@@ -77,9 +78,9 @@ public class Player : MonoBehaviour {
 				: _walkingSpeed
 			);
 
+		_rigidbody.linearVelocity = (inputDirection * speed).ToVec3();
 
 		var physicalVelocity = transform.position - _previousPosition;
-
 		_animatorController.HorizontalVelocity = physicalVelocity.ToVector2WithoutY();
 		//_animatorController.StaringDirection = _cameraHolder.transform.eulerAngles;
 
