@@ -7,6 +7,7 @@ public class Player : MonoBehaviour {
 	//======================================================================| Fields
 
 	public const float Height = 1.7f;
+	public bool IsCrouching => false;
 
 	[SerializeField]
 	private float _crouchingSpeed;
