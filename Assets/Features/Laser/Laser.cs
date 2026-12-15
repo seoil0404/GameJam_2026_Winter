@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Features.Laser {
 	public class Laser {
-		private Vector3 Pos { get; set; }
+		public Vector3 Pos { get; set; }
 		public Quaternion Rotation { get; set; }
 		
 		public Laser(Transform pTransform) : this(pTransform.position, pTransform.rotation){}
