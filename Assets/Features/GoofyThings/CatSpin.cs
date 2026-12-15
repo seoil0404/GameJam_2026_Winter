@@ -19,6 +19,7 @@ public class CatSpin : MonoBehaviour {
 		transform.Rotate(0, _speed * Time.deltaTime, 0);
 		var render = GetComponentInChildren<LineRenderer>();
 		var laser = new Laser(transform);
+		laser.Pos += Vector3.up * 0.719f;
 		var temp = laser.Simulate(10).ToArray();
 		render.SetPositions(temp);
 		render.positionCount = temp.Length;
