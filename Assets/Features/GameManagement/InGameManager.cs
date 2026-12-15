@@ -1,6 +1,7 @@
 ﻿using Extension;
 
 public class InGameManager : MonoSingleton<InGameManager> {
+	protected override bool IsNarrowSingleton => true;
 	public Player Player { get; set; }
 	public void GameOver(){}
 }
