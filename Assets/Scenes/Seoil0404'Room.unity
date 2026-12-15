@@ -383,77 +383,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &1763965154 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2370568734329845269, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-  m_PrefabInstance: {fileID: 4195765396971264239}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1763965157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1763965154}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f3566f99a5c6a842bfe80542bc21039, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
-  _crouchingSpeed: 0.5
-  _walkingSpeed: 1.5
-  _sprintingSpeed: 3
-  _jumpForce: 0
---- !u!54 &1763965160
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1763965154}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 80
-  m_CollisionDetection: 0
---- !u!136 &1763965161
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1763965154}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.25
-  m_Height: 1.7
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.85, z: 0}
 --- !u!1 &1960829436
 GameObject:
   m_ObjectHideFlags: 0
@@ -578,9 +507,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player.Root
       objectReference: {fileID: 0}
-    - target: {fileID: 6152245496582295181, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.94
+    - target: {fileID: 3285699134536944854, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
+      propertyPath: _crouchingSpeed
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6152245496582295181, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -622,27 +551,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9139249590453738859, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9139249590453738859, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: m_ApplyRootMotion
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2370568734329845269, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1763965157}
-    - targetCorrespondingSourceObject: {fileID: 2370568734329845269, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1763965160}
-    - targetCorrespondingSourceObject: {fileID: 2370568734329845269, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1763965161}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
