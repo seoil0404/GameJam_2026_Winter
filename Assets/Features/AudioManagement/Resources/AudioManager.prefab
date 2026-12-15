@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5438885540880989348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 458534685040364073}
+  - component: {fileID: 5047869673764256704}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &458534685040364073
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5438885540880989348}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5047869673764256704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5438885540880989348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dccfb81ecb019664c9601b1928e1cdf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  library: {fileID: 11400000, guid: 2147a0a56f7b2e042becd7f90c2887f6, type: 2}
+  mixer: {fileID: 24100000, guid: 73b4fb9221ed91543b8d0b8a5d87f994, type: 2}
+  bgmGroup: {fileID: 9214370640055286154, guid: 73b4fb9221ed91543b8d0b8a5d87f994, type: 2}
+  sfxGroup: {fileID: -6532293593329025846, guid: 73b4fb9221ed91543b8d0b8a5d87f994, type: 2}
+  uiGroup: {fileID: -8231973270390902868, guid: 73b4fb9221ed91543b8d0b8a5d87f994, type: 2}
+  normalSnapshot: {fileID: 24500006, guid: 73b4fb9221ed91543b8d0b8a5d87f994, type: 2}
+  pausedSnapshot: {fileID: 2596543708595994030, guid: 73b4fb9221ed91543b8d0b8a5d87f994, type: 2}
+  initialPoolSize: 16
+  maxPoolSize: 48
+  defaultBgmFade: 1
+  duckVolume: 0.35
+  duckAttack: 0.1
+  duckRelease: 0.6
+  defaultMasterVolume: 1
+  defaultBgmVolume: 0.8
+  defaultSfxVolume: 1
+  defaultUiVolume: 1
