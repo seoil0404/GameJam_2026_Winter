@@ -15,7 +15,7 @@ MonoBehaviour:
   active: 1
   lift:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 1, y: 1, z: 1, w: 0.00514131}
   gamma:
     m_OverrideState: 1
     m_Value: {x: 1, y: 1, z: 1, w: 0}
@@ -286,6 +286,149 @@ MonoBehaviour:
   SunScatteringIntensity:
     m_OverrideState: 1
     m_Value: 2
+--- !u!114 &-4822412614998575088
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d877ec3e844f2ca46830012e8e79319b, type: 3}
+  m_Name: PhysicallyBasedSky
+  m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.PhysicallyBasedSky
+  active: 1
+  rotation:
+    m_OverrideState: 1
+    m_Value: 0
+  skyIntensityMode:
+    m_OverrideState: 1
+    m_Value: 0
+  exposure:
+    m_OverrideState: 1
+    m_Value: 0
+  multiplier:
+    m_OverrideState: 1
+    m_Value: 1
+  upperHemisphereLuxValue:
+    m_OverrideState: 1
+    m_Value: 1
+  upperHemisphereLuxColor:
+    m_OverrideState: 1
+    m_Value: {x: 0, y: 0, z: 0}
+  desiredLuxValue:
+    m_OverrideState: 1
+    m_Value: 20000
+  updateMode:
+    m_OverrideState: 1
+    m_Value: 0
+  updatePeriod:
+    m_OverrideState: 1
+    m_Value: 0
+  includeSunInBaking:
+    m_OverrideState: 1
+    m_Value: 0
+  m_SkyVersion: 3
+  m_ObsoleteEarthPreset:
+    m_OverrideState: 1
+    m_Value: 1
+  planetaryRadius:
+    m_OverrideState: 1
+    m_Value: 6378100
+  planetCenterPosition:
+    m_OverrideState: 1
+    m_Value: {x: 0, y: -6378100, z: 0}
+  type:
+    m_OverrideState: 1
+    m_Value: 1
+  atmosphericScattering:
+    m_OverrideState: 1
+    m_Value: 1
+  renderingMode:
+    m_OverrideState: 1
+    m_Value: 0
+  material:
+    m_OverrideState: 1
+    m_Value: {fileID: -876546973899608171, guid: 02532cbb810fb404db49da84f1efe41e, type: 3}
+  airDensityR:
+    m_OverrideState: 1
+    m_Value: 0.04534
+  airDensityG:
+    m_OverrideState: 1
+    m_Value: 0.10237241
+  airDensityB:
+    m_OverrideState: 1
+    m_Value: 0.23264056
+  airTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  airMaximumAltitude:
+    m_OverrideState: 1
+    m_Value: 55261.973
+  aerosolDensity:
+    m_OverrideState: 1
+    m_Value: 0.01192826
+  aerosolTint:
+    m_OverrideState: 1
+    m_Value: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  aerosolMaximumAltitude:
+    m_OverrideState: 1
+    m_Value: 8289.296
+  aerosolAnisotropy:
+    m_OverrideState: 1
+    m_Value: 0.8
+  ozoneDensityDimmer:
+    m_OverrideState: 1
+    m_Value: 1
+  ozoneMinimumAltitude:
+    m_OverrideState: 1
+    m_Value: 20000
+  ozoneLayerWidth:
+    m_OverrideState: 1
+    m_Value: 20000
+  groundTint:
+    m_OverrideState: 1
+    m_Value: {r: 0.12, g: 0.1, b: 0.09, a: 1}
+  groundColorTexture:
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+  groundEmissionTexture:
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+  groundEmissionMultiplier:
+    m_OverrideState: 1
+    m_Value: 1
+  planetRotation:
+    m_OverrideState: 1
+    m_Value: {x: 0, y: 0, z: 0}
+  spaceEmissionTexture:
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+  spaceEmissionMultiplier:
+    m_OverrideState: 1
+    m_Value: 1
+  spaceRotation:
+    m_OverrideState: 1
+    m_Value: {x: 0, y: 0, z: 0}
+  colorSaturation:
+    m_OverrideState: 1
+    m_Value: 1
+  alphaSaturation:
+    m_OverrideState: 1
+    m_Value: 1
+  alphaMultiplier:
+    m_OverrideState: 1
+    m_Value: 1
+  horizonTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  zenithTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  horizonZenithShift:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &-4463884970436517307
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -305,6 +448,50 @@ MonoBehaviour:
   cropToFit:
     m_OverrideState: 1
     m_Value: 1
+--- !u!114 &-3719156878624656294
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d7593b3a9277ac4696b20006c21dde2, type: 3}
+  m_Name: VisualEnvironment
+  m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.VisualEnvironment
+  active: 1
+  m_Version: 1
+  skyType:
+    m_OverrideState: 1
+    m_Value: 4
+  cloudType:
+    m_OverrideState: 1
+    m_Value: 0
+  skyAmbientMode:
+    m_OverrideState: 1
+    m_Value: 1
+  planetRadius:
+    m_OverrideState: 1
+    m_Value: 6378.1
+  renderingSpace:
+    m_OverrideState: 1
+    m_Value: 1
+  centerMode:
+    m_OverrideState: 0
+    m_Value: 0
+  planetCenter:
+    m_OverrideState: 0
+    m_Value: {x: 0, y: -6378.1, z: 0}
+  windOrientation:
+    m_OverrideState: 1
+    m_Value: 0
+  windSpeed:
+    m_OverrideState: 1
+    m_Value: 0
+  fogType:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &-1410297666881709256
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -335,7 +522,7 @@ MonoBehaviour:
     m_Value: 1
   leakReductionMode:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   minValidDotProductValue:
     m_OverrideState: 1
     m_Value: 0.1
@@ -372,10 +559,10 @@ MonoBehaviour:
     m_Value: 0.9
   intensity:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 0.12
   scatter:
     m_OverrideState: 1
-    m_Value: 0.7
+    m_Value: 0.456
   clamp:
     m_OverrideState: 1
     m_Value: 65472
@@ -416,7 +603,7 @@ MonoBehaviour:
   active: 1
   temperature:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: -2.5
   tint:
     m_OverrideState: 1
     m_Value: 0
@@ -478,6 +665,9 @@ MonoBehaviour:
   - {fileID: 8762161012048796704}
   - {fileID: 3305366784596044513}
   - {fileID: 6583062597899285866}
+  - {fileID: 3446644413936489667}
+  - {fileID: -4822412614998575088}
+  - {fileID: -3719156878624656294}
 --- !u!114 &853819529557874667
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -815,7 +1005,7 @@ MonoBehaviour:
     m_Value: 0
   lightTransportSampleCount:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 8
   lightTransportRenderingLayerMask:
     m_OverrideState: 1
     m_Value:
@@ -823,25 +1013,25 @@ MonoBehaviour:
       m_Bits: 4294967295
   lightTransportDefragCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 16
   lightTransportWarmupSampleMultiplier:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 8
   lightTransportPunctualLightCandidateCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 16
   lightTransportRayTracingNormalBias:
     m_OverrideState: 1
     m_Value: 0
   patchFilteringTemporalSmoothing:
     m_OverrideState: 1
-    m_Value: 0.8
+    m_Value: 0.6
   patchFilteringSpatialEnabled:
     m_OverrideState: 1
     m_Value: 1
   patchFilteringSpatialSampleCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 8
   patchFilteringSpatialRadius:
     m_OverrideState: 1
     m_Value: 1
@@ -850,26 +1040,54 @@ MonoBehaviour:
     m_Value: 1
   screenFilteringLookupSampleCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 16
   screenFilteringDenoisingPassCount:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 3
   volumeSize:
     m_OverrideState: 1
     m_Value: 128
   volumeResolution:
     m_OverrideState: 1
-    m_Value: 32
+    m_Value: 64
   volumeCascadeCount:
     m_OverrideState: 1
     m_Value: 4
   volumeDistanceFallback:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   volumePatchWarpingEnabled:
     m_OverrideState: 1
     m_Value: 1
   m_SerializedVersion: 1
+--- !u!114 &3446644413936489667
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f034cba68ab55e046ae1445a42f18c0e, type: 3}
+  m_Name: IndirectLightingController
+  m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.IndirectLightingController
+  active: 1
+  indirectDiffuseLightingMultiplier:
+    m_OverrideState: 1
+    m_Value: 1
+  indirectDiffuseLightingLayers:
+    m_OverrideState: 1
+    m_Value: 65535
+  reflectionLightingMultiplier:
+    m_OverrideState: 1
+    m_Value: 1
+  reflectionLightingLayers:
+    m_OverrideState: 1
+    m_Value: 65535
+  reflectionProbeIntensityMultiplier:
+    m_OverrideState: 1
+    m_Value: 1
 --- !u!114 &3959858460715838825
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -966,13 +1184,13 @@ MonoBehaviour:
     m_Value: 0
   m_Quality:
     m_OverrideState: 1
-    m_Value: 3
+    m_Value: 2
   m_Intensity:
     m_OverrideState: 1
-    m_Value: 0.4
+    m_Value: 1.9
   m_Radius:
     m_OverrideState: 1
-    m_Value: 0.3
+    m_Value: 0.02
   m_DirectLightingStrength:
     m_OverrideState: 1
     m_Value: 0.25
@@ -981,7 +1199,7 @@ MonoBehaviour:
     m_Value: 100
   m_SampleCount:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   m_Downsample:
     m_OverrideState: 1
     m_Value: 0
@@ -993,13 +1211,13 @@ MonoBehaviour:
     m_Value: 2
   m_Method:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   m_DepthSource:
     m_OverrideState: 1
     m_Value: 1
   m_NormalQuality:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   m_MinimumRadiusInPixels:
     m_OverrideState: 1
     m_Value: 40
@@ -1160,7 +1378,7 @@ MonoBehaviour:
     m_Value: 2
   roughnessScale:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: -1.04
   contactHardeningScale:
     m_OverrideState: 1
     m_Value: 0
@@ -1181,7 +1399,7 @@ MonoBehaviour:
     m_Value: 0.2
   reflectSky:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   maxRayLength:
     m_OverrideState: 1
     m_Value: 30
@@ -1193,7 +1411,7 @@ MonoBehaviour:
     m_Value: 64
   objectThickness:
     m_OverrideState: 1
-    m_Value: 0.01
+    m_Value: 0
   temporalFiltering:
     m_OverrideState: 1
     m_Value: 0

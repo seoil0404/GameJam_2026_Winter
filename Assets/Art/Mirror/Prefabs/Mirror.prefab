@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 577990210338291209}
-  - component: {fileID: 5704088484822633050}
+  - component: {fileID: -2118270064381038720}
   m_Layer: 0
   m_Name: Mirror
   m_TagString: Untagged
@@ -131,7 +131,7 @@ Transform:
   - {fileID: 7030551378016945474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5704088484822633050
+--- !u!114 &-2118270064381038720
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -140,12 +140,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1890657031062996074}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c3c2c67cea257043bc1322b0a286e19, type: 3}
+  m_Script: {fileID: 11500000, guid: c81ad081711ca6a47ad48c519e9eebf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlanarMirror
   faceA: {fileID: 8630291302401571447}
   faceB: {fileID: 1630591754176675404}
-  reflectionBounces: 5
+  reflectionBounces: 2
   resolutionScale: 1
 --- !u!1 &2192283593595014448
 GameObject:

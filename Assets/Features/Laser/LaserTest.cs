@@ -11,6 +11,8 @@ namespace Features.Laser {
 			var laser = new Laser(transform);
 			var temp = laser.Simulate(pDetail).ToArray();
 			render.SetPositions(temp);
+			render.textureMode = LineTextureMode.Tile;
+			render.textureScale = Vector2.one;
 			render.positionCount = temp.Length;
 		}
 	}
