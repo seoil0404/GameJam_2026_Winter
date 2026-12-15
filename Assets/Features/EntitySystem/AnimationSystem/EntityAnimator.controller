@@ -405,8 +405,8 @@ BlendTree:
     m_CycleOffset: 0
     m_DirectBlendParameter: DirectionX
     m_Mirror: 0
-  m_BlendParameter: Sprinting
-  m_BlendParameterY: Blend
+  m_BlendParameter: DirectionX
+  m_BlendParameterY: DirectionZ
   m_MinThreshold: 0
   m_MaxThreshold: 1
   m_UseAutomaticThresholds: 1
@@ -502,7 +502,7 @@ AnimatorController:
   m_AnimatorParameters:
   - m_Name: DirectionX
     m_Type: 1
-    m_DefaultFloat: 0
+    m_DefaultFloat: 1
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
@@ -526,7 +526,7 @@ AnimatorController:
     m_Controller: {fileID: 9100000}
   - m_Name: Crouching
     m_Type: 1
-    m_DefaultFloat: 0
+    m_DefaultFloat: 1
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
@@ -540,7 +540,7 @@ AnimatorController:
     m_Type: 9
     m_DefaultFloat: 0
     m_DefaultInt: 0
-    m_DefaultBool: 0
+    m_DefaultBool: 1
     m_Controller: {fileID: 9100000}
   - m_Name: Drop
     m_Type: 9

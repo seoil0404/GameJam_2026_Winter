@@ -8,6 +8,7 @@ using UnityEngine.AI;
 
 namespace Entity {
 	[RequireComponent(typeof(NavMeshAgent))]
+	[RequireComponent(typeof(EntityAnimatorController))]
 	public class EnemyBase : MonoBehaviour {
 
 		//==================================================|| Properties	
@@ -18,15 +19,18 @@ namespace Entity {
 		public float Debut { get; private set; }
 		public State State { get; private set; } = State.Patrol;
 		public Vector3 DebutPoint { get; private set; }
+		public EntityAnimatorController Animator { get; private set; }
+		[field: SerializeField] public EnemySetting Setting { get; private set; }
+		[field: SerializeField] public Transform Head { get; private set; }
 		
 		protected IState _stateModule => _stateMatch[State];
 		
 		//==================================================|| Fields	
 		[SerializeField] private List<Point> _points;
 		[SerializeField] private bool _hasReaction;
-		[SerializeField] private EnemySetting _setting;
 		private float _debutStamp; 
 		private float _prevDebut; 
+		private Vector3 _prevPos; 
 		
 		protected virtual IReadOnlyDictionary<State, IState> _stateMatch { get; } = new Dictionary<State, IState>() {
 			{ State.Patrol, new Patrol()},
@@ -69,14 +73,14 @@ namespace Entity {
 		/// <returns>-1 means game over</returns>
 		private float DebutDelta() {
 			var player = InGameManager.Instance.Player; 
-			var view = transform.rotation * Vector3.forward;
+			var view = Head.transform.rotation * Vector3.forward;
 			var diff = player.transform.position - transform.position;
-			if (diff.y < -Player.Height || diff.y >= _setting.ViewHeight) return 0;
+			if (diff.y < -Player.Height || diff.y >= Setting.ViewHeight) return 0;
 			
 			var mag = diff.ToVec2().magnitude;
-			if (mag > _setting.ViewRange) return 0;
+			if (mag > Setting.ViewRange) return 0;
 			
-			var angle = Math.Abs(Vector2.SignedAngle(view.ToVector2WithoutY(), diff.ToVector2WithoutY())) / _setting.ViewAngle;
+			var angle = Math.Abs(Vector2.SignedAngle(view.ToVector2WithoutY(), diff.ToVector2WithoutY())) / Setting.ViewAngle;
 			
 			if (angle > 1.5f) return 0;
 			if (!Physics.Raycast(transform.position, diff, out var hit))
@@ -84,7 +88,7 @@ namespace Entity {
 			if (hit.collider.gameObject != player.gameObject)
 				return 0;
 
-			if (mag <= _setting.OutRange)
+			if (mag <= Setting.OutRange)
 				return -1;
 			var v = 0.25f;
 			if (angle <= 0.5f)
@@ -105,8 +109,8 @@ namespace Entity {
 					_debutStamp = Time.time;
 				}
 
-				if (Time.time - _debutStamp > _setting.DebutDescreaseDelay) {
-					Debut = Math.Max(0, Debut - Time.deltaTime * _setting.DebutDescreaseSpeed);
+				if (Time.time - _debutStamp > Setting.DebutDescreaseDelay) {
+					Debut = Math.Max(0, Debut - Time.deltaTime * Setting.DebutDescreaseSpeed);
 				}
 			}
 
@@ -128,13 +132,17 @@ namespace Entity {
 		}
 		
 		private void DeathMessage(Vector3 pPos) {
-			if ((pPos - transform.position).ToVec2().sqrMagnitude > _setting.DebutReactionRange * _setting.DebutReactionRange) 
+			if ((pPos - transform.position).ToVec2().sqrMagnitude > Setting.DebutReactionRange * Setting.DebutReactionRange) 
 				return;
 			DebutRegister(pPos);
 		}
 		//==================================================|| Unity Logics	
 		private void Start() {
-			_onDeath += DeathMessage; 
+			_onDeath += DeathMessage;
+
+			Animator = GetComponent<EntityAnimatorController>();
+			Animator.InitializeSpeeds(1f, 1.6F, 10f);
+			
 			Agent = GetComponent<NavMeshAgent>();
 			Agent.acceleration = 1000000;
 			
@@ -149,18 +157,38 @@ namespace Entity {
 			DebutUpdate();
 		}
 
+		private void FixedUpdate() {
+			
+			var position = transform.position;
+
+			var physicalVelocity = Agent.velocity.ToVector2WithoutY();
+				//(position - _prevPos) / Time.fixedDeltaTime;
+
+			_prevPos = position;
+
+			var localVelocity = transform.InverseTransformDirection(
+				physicalVelocity
+			);
+
+			Animator.HorizontalVelocity = new Vector2(
+				localVelocity.x,
+				localVelocity.z
+			);
+			
+		}
+
 #if UNITY_EDITOR
 		private void OnDrawGizmos() {
 
-			if (_setting == null) return;
-			var middle = transform.forward.ToVector2WithoutY();
+			if (Setting == null) return;
+			var middle = Head.transform.forward.ToVector2WithoutY();
 			var outer = new Vector2(
-				Mathf.Cos(1.5f * _setting.ViewAngle * Mathf.Deg2Rad),
-				Mathf.Sin(1.5f * _setting.ViewAngle * Mathf.Deg2Rad)
+				Mathf.Cos(1.5f * Setting.ViewAngle * Mathf.Deg2Rad),
+				Mathf.Sin(1.5f * Setting.ViewAngle * Mathf.Deg2Rad)
 			);
 			var inner = new Vector2(
-				Mathf.Cos(0.5f * _setting.ViewAngle * Mathf.Deg2Rad),
-				Mathf.Sin(0.5f * _setting.ViewAngle * Mathf.Deg2Rad)
+				Mathf.Cos(0.5f * Setting.ViewAngle * Mathf.Deg2Rad),
+				Mathf.Sin(0.5f * Setting.ViewAngle * Mathf.Deg2Rad)
 			);
 
 			var left = middle.ComplexMultiple(outer).ToVector3WithY();
@@ -179,12 +207,12 @@ namespace Entity {
 			}
 			
 			
-			Draw(Vector3.up * _setting.ViewHeight);
-			Draw(_setting.ViewRange * left);
-			Draw(_setting.ViewRange * right);
-			Draw(_setting.ViewRange * left2);
-			Draw(_setting.ViewRange * right2);
-			Circle(transform.position, _setting.OutRange);
+			Draw(Vector3.up * Setting.ViewHeight);
+			Draw(Setting.ViewRange * left);
+			Draw(Setting.ViewRange * right);
+			Draw(Setting.ViewRange * left2);
+			Draw(Setting.ViewRange * right2);
+			Circle(transform.position, Setting.OutRange);
 				
 
 			//'from to' isn't correctly work don't use
