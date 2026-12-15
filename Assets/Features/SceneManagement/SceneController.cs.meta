@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: fb9b79a4caf6ea74fa705fe2097a8aa0
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - fadeViewPrefab: {fileID: 1986279035448963603, guid: 6200b51d80f1e87459c9bbc646ef3baf, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
