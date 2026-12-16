@@ -37,7 +37,6 @@ namespace Features.Laser {
 				result.Add(pos);
 
 				var wall = hit.collider.gameObject;
-				Debug.Log(wall.gameObject.name);
 				if (wall.layer == 8) {
 					InGameManager.Instance.GameOver();
 					return;
@@ -47,7 +46,6 @@ namespace Features.Laser {
 				dir *= -1;
 				var axis = wall.transform.rotation * Vector3.forward;
 				dir = Quaternion.AngleAxis(180, axis) * dir;
-				Debug.Log(dir);
 			}
 			
 			return;

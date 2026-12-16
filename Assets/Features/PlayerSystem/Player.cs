@@ -59,6 +59,8 @@ public class Player : MonoBehaviour {
 		private set => _animatorController.IsCrouching = value;
 	}
 
+	public bool IsDead { get; private set; } = false;
+
 	public Vector3 PhysicalVelocity { get; private set; }
 
 	//======================================================================| Unity Methods
@@ -93,6 +95,8 @@ public class Player : MonoBehaviour {
 	private void Update() {
 		HorizontalCameraMovement();
 		UpdateInput();
+		_cameraHolder.Sprinting = _animatorController.Sprinting;
+		print(_cameraHolder.Sprinting);
 	}
 
 	private void FixedUpdate() {
