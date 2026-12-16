@@ -38,6 +38,6 @@ Material:
     - _Roughness: 0.015
     - _UseWeathering: 1
     m_Colors:
-    - _SilverTint: {r: 1, g: 1, b: 1, a: 1}
+    - _SilverTint: {r: 1.4, g: 1.4, b: 1.4, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
