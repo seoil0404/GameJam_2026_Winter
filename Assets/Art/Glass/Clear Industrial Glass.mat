@@ -185,8 +185,8 @@ Material:
     - _ExcludeFromTUAndAA: 0
     - _GlassAbsorptionDistance: 0.6
     - _GlassIOR: 1.5
-    - _GlassOpacity: 0.04
-    - _GlassSmoothness: 0.96
+    - _GlassOpacity: 0.3
+    - _GlassSmoothness: 0.86
     - _GlassThickness: 0.02
     - _GrimeAmount: 0.4
     - _GrimeTileSize: 1.4
