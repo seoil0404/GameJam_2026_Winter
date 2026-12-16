@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 8857281690166933189}
   - component: {fileID: 6797154803456666260}
   - component: {fileID: 5080986142476173682}
+  - component: {fileID: 8511100076839036919}
   m_Layer: 6
   m_Name: Mirror Face
   m_TagString: Untagged
@@ -165,6 +166,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8511100076839036919
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5160284932633693058}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6329999, y: 2.397, z: 0.00000009733438}
+  m_Center: {x: -0.0000000057816503, y: 1.311, z: -0.16}
 --- !u!1 &8460821873209687922
 GameObject:
   m_ObjectHideFlags: 0

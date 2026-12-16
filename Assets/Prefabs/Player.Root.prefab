@@ -298,6 +298,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3182456815901383727}
   - component: {fileID: 3654846594436250911}
+  - component: {fileID: 718465057394839631}
   m_Layer: 8
   m_Name: PlayerVC
   m_TagString: Untagged
@@ -363,6 +364,19 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &718465057394839631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5099650038427817097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adceb37a74ce432287aa91d591f559c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Features.Interactable.InteractableSelector
+  _interactableRange: 10
 --- !u!1 &7103048037024420753
 GameObject:
   m_ObjectHideFlags: 0
