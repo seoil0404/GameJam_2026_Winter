@@ -17,14 +17,17 @@ public class PlayerTPCameraHolder : MonoBehaviour {
 	[SerializeField]
 	private Transform _target;
 
-	private void Update() {
+	private void LateUpdate() {
 
-		_currentAngle += _speed * Time.deltaTime;
+		_currentAngle = Mathf.Repeat(
+			_currentAngle + _speed * Time.deltaTime, 360f
+		);
 
-		transform.rotation = Quaternion.identity;
-		transform.position = _target.position;
-		transform.position += Vector3.up * _height;
-		transform.position += Quaternion.Euler(0f, _currentAngle, 0f) * Vector3.forward * _distance;
+		var rotation = Quaternion.Euler(0f, _currentAngle, 0f);
+		var pivot = _target.position + Vector3.up * _height;
+		var position = pivot - rotation * Vector3.forward * _distance;
+
+		transform.SetPositionAndRotation(position, rotation);
 
 	}
 
