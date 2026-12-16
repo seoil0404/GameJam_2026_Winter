@@ -73,6 +73,7 @@ public class Player : MonoBehaviour {
 
 		_collider = GetComponent<CapsuleCollider>();
 		_rigidbody = GetComponent<Rigidbody>();
+		_tpCameraHolder = GetComponentInChildren<PlayerTPCameraHolder>();
 		_cameraHolder = GetComponentInChildren<PlayerCameraHolder>();
 		_animatorController = GetComponent<EntityAnimatorController>();
 		_cameraHolder.Owner = this;
