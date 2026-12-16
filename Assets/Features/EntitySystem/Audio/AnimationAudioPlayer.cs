@@ -4,9 +4,6 @@ using UnityEngine;
 
 namespace Features.EntitySystem.Audio {
 	public class AnimationAudioPlayer: MonoBehaviour {
-		[SerializeField] private Animator _anim;
-		private bool _last = false;
-		
 		public void Walk() =>
 				AudioManager.PlaySfxAt(SoundId.Walk, transform.position);
 		public void Run() =>

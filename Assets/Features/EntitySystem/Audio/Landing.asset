@@ -13,13 +13,7 @@ MonoBehaviour:
   m_Name: Landing
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 6ddc234f641c2724cbeb30295c0e95e0, type: 3}
-  - {fileID: 8300000, guid: 321b297fb45f62c4598fd785a1fe39f0, type: 3}
-  - {fileID: 8300000, guid: 73d06fa14aa92b24a9b616de7e1d0e1f, type: 3}
-  - {fileID: 8300000, guid: 3902e38a5e9341048ad13d2c123284bb, type: 3}
-  - {fileID: 8300000, guid: d435499f705706c4898addc9c0ca6ccf, type: 3}
-  - {fileID: 8300000, guid: 0bf8d31d777e78e4cb40d3f3c1a5e1e8, type: 3}
-  - {fileID: 8300000, guid: 80f01bb3a50c197448be63fe25e710f0, type: 3}
+  - {fileID: 8300000, guid: 506a67835c43c584cb90a45f64297776, type: 3}
   category: 1
   volume: 1
   volumeVariance: 0

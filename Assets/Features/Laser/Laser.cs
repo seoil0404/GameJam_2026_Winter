@@ -27,7 +27,7 @@ namespace Features.Laser {
 			var pos = Pos;
 			
 			for(int i = 0; i < pMaxDepth; i++) {
-				if (!Physics.Raycast(pos, dir, out var hit)) {
+				if (!Physics.Raycast(pos, dir, out var hit, ~LayerMask.NameToLayer("Glass"))) {
 					//TODO: FIX PROCESS INFINITE RAY
 					result.Add(pos + dir * 100);
 					return;

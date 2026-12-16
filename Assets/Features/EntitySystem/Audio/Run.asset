@@ -13,13 +13,12 @@ MonoBehaviour:
   m_Name: Run
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 6ddc234f641c2724cbeb30295c0e95e0, type: 3}
-  - {fileID: 8300000, guid: 321b297fb45f62c4598fd785a1fe39f0, type: 3}
-  - {fileID: 8300000, guid: 73d06fa14aa92b24a9b616de7e1d0e1f, type: 3}
-  - {fileID: 8300000, guid: 3902e38a5e9341048ad13d2c123284bb, type: 3}
-  - {fileID: 8300000, guid: d435499f705706c4898addc9c0ca6ccf, type: 3}
-  - {fileID: 8300000, guid: 0bf8d31d777e78e4cb40d3f3c1a5e1e8, type: 3}
-  - {fileID: 8300000, guid: 80f01bb3a50c197448be63fe25e710f0, type: 3}
+  - {fileID: 8300000, guid: e9481b2aa1453ed47bcb262aad6f24b0, type: 3}
+  - {fileID: 8300000, guid: 7b05a0c4b08957147b2b9800ca4307c4, type: 3}
+  - {fileID: 8300000, guid: 7a3acd06f8650f2428e51f18f68f6608, type: 3}
+  - {fileID: 8300000, guid: b5f8ac0b527936848a9d502519d6e547, type: 3}
+  - {fileID: 8300000, guid: 4208907b68061c64e87f411967d3cac4, type: 3}
+  - {fileID: 8300000, guid: dc073ffda4f295645928c95c26d92ee2, type: 3}
   category: 1
   volume: 1
   volumeVariance: 0
