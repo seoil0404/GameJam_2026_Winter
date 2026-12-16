@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [DefaultExecutionOrder(100)]
@@ -35,13 +36,17 @@ public class EntityAnimatorController : MonoBehaviour {
 	[SerializeField, Min(0f)]
 	private float _directionTransitionDuration = 0.15f;
 
+	[SerializeField, Min(0f)]
+	private float _groundLostDelay = 0.08f;
+
 	private float _currentWalkingFactor;
 	private float _currentSprintingFactor;
 	private float _currentCrouchingFactor;
-	
+	private float _ungroundedDuration;
+
 	private bool _wasOnGround = true;
-	private bool _isJumping = false;
-	private Vector2 _currentDirection = Vector2.down;
+
+	private Vector2 _currentDirection = Vector2.zero;
 
 	//======================================================================| Properties
 
@@ -49,7 +54,7 @@ public class EntityAnimatorController : MonoBehaviour {
 	public Vector3 StaringDirection { get; set; } = Vector3.forward;
 
 	public bool IsCrouching { get; set; }
-	public bool IsOnGround { get; set; }
+	public bool IsOnGround { get; set; } = true;
 
 	public float CrouchingSpeed { get; private set; }
 	public float WalkingSpeed { get; private set; }
@@ -71,6 +76,10 @@ public class EntityAnimatorController : MonoBehaviour {
 		_targetAnimator.applyRootMotion = false;
 		_targetAnimator.animatePhysics = false;
 		_targetAnimator.updateMode = AnimatorUpdateMode.Normal;
+
+		_targetAnimator.SetBool(_onGroundHash, true);
+		_targetAnimator.ResetTrigger(_jumpHash);
+		_targetAnimator.ResetTrigger(_dropHash);
 
 	}
 
@@ -95,9 +104,10 @@ public class EntityAnimatorController : MonoBehaviour {
 
 	private void UpdateDirection() {
 
-		var targetDirection = HorizontalVelocity.sqrMagnitude > _movementThreshold * _movementThreshold
-			? HorizontalVelocity.normalized
-			: Vector2.zero;
+		var targetDirection =
+			HorizontalVelocity.sqrMagnitude > _movementThreshold * _movementThreshold
+				? HorizontalVelocity.normalized
+				: Vector2.zero;
 
 		_currentDirection = _directionTransitionDuration <= 0f
 			? targetDirection
@@ -129,11 +139,13 @@ public class EntityAnimatorController : MonoBehaviour {
 			horizontalSpeed
 		);
 
-		var sprintingFactor = IsCrouching
+		var maximumSprintingSpeed = SprintingSpeed * 0.98f;
+
+		var sprintingFactor = IsCrouching || maximumSprintingSpeed <= WalkingSpeed
 			? 0f
 			: Mathf.InverseLerp(
 				WalkingSpeed,
-				SprintingSpeed * 0.98f,
+				maximumSprintingSpeed,
 				horizontalSpeed
 			);
 
@@ -177,23 +189,35 @@ public class EntityAnimatorController : MonoBehaviour {
 
 	private void UpdateFlyingStatus() {
 
-		if (_wasOnGround && !IsOnGround) {
+		if (IsOnGround) {
 
-			if (!_isJumping)
+			_ungroundedDuration = 0f;
+
+			if (!_wasOnGround)
+				_targetAnimator.ResetTrigger(_jumpHash);
+
+			_wasOnGround = true;
+
+			_targetAnimator.ResetTrigger(_dropHash);
+
+		} else if (_wasOnGround) {
+
+			_ungroundedDuration += Time.deltaTime;
+
+			if (_ungroundedDuration >= _groundLostDelay) {
+
+				_wasOnGround = false;
+
+				_targetAnimator.ResetTrigger(_jumpHash);
 				_targetAnimator.SetTrigger(_dropHash);
+
+			}
 
 		}
 
-		if (!_wasOnGround && IsOnGround)
-			_isJumping = false;
-
-		_targetAnimator.SetBool(_onGroundHash, IsOnGround);
-
-		_wasOnGround = IsOnGround;
+		_targetAnimator.SetBool(_onGroundHash, _wasOnGround);
 
 	}
-
-
 
 	private static float MoveFactor(float current, float target, float duration) {
 
@@ -210,10 +234,11 @@ public class EntityAnimatorController : MonoBehaviour {
 
 	public void Jump() {
 
-		_isJumping = true;
-		IsOnGround = false;
+		_wasOnGround = false;
+		_ungroundedDuration = 0f;
 
 		_targetAnimator.ResetTrigger(_dropHash);
+		_targetAnimator.SetBool(_onGroundHash, false);
 		_targetAnimator.SetTrigger(_jumpHash);
 
 	}

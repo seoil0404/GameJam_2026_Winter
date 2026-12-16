@@ -5,11 +5,17 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/BaeTestScene.unity
     guid: 6f79f739bda0c0c4391cfcd637c832e1
+  - enabled: 0
+    path: Assets/Scenes/Seoil0404sRoom.unity
+    guid: 64e4ac9b17efabd40acb385e6e14798f
+  - enabled: 1
+    path: Assets/Scenes/BaeTestScene2.unity
+    guid: e08c84b2cce2ea5479658e8a0d9b7528
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

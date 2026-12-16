@@ -382,20 +382,6 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "4615b401b57a4527945935dfd1afa76e"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "8fbf53eb1e12430db404dfc04be7d963"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
                     "m_Id": "ce75ff4d7c36435194f7472a35a652dc"
                 },
                 "m_SlotId": 1
@@ -481,6 +467,20 @@
             "m_InputSlot": {
                 "m_Node": {
                     "m_Id": "fc79087e3d4d4059bc27d322a36d9a06"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "ce75ff4d7c36435194f7472a35a652dc"
+                },
+                "m_SlotId": 2
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "4615b401b57a4527945935dfd1afa76e"
                 },
                 "m_SlotId": 0
             }
@@ -589,8 +589,8 @@
     },
     "m_FragmentContext": {
         "m_Position": {
-            "x": 2630.400146484375,
-            "y": 269.6000061035156
+            "x": 2630.39990234375,
+            "y": 284.79998779296875
         },
         "m_Blocks": [
             {
@@ -1805,10 +1805,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1148.7999267578125,
-            "y": 162.40000915527344,
-            "width": 208.0001220703125,
-            "height": 123.19996643066406
+            "x": 1148.800048828125,
+            "y": 164.0,
+            "width": 208.0,
+            "height": 123.20001220703125
         }
     },
     "m_Slots": [
@@ -1828,9 +1828,9 @@
     },
     "m_Color": {
         "color": {
-            "r": 4.0,
-            "g": 4.0,
-            "b": 4.0,
+            "r": 2.0,
+            "g": 2.0,
+            "b": 2.0,
             "a": 0.0
         },
         "mode": 1
