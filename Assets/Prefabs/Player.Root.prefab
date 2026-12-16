@@ -160,6 +160,7 @@ GameObject:
   - component: {fileID: 8104366091878612983}
   - component: {fileID: 2362979784410786044}
   - component: {fileID: 6772206000208849546}
+  - component: {fileID: 6772852076895245326}
   m_Layer: 8
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -424,6 +425,19 @@ MonoBehaviour:
       data1: 0
       data2: 0
   defaultFrameSettings: 0
+--- !u!114 &6772852076895245326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3626928985512572140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adceb37a74ce432287aa91d591f559c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Features.Interactable.InteractableSelector
+  _interactableRange: 10
 --- !u!1 &4335576357652418368
 GameObject:
   m_ObjectHideFlags: 0
