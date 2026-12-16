@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.Cinemachine;
+using UnityEngine;
 
 public class PlayerCameraHolder : MonoBehaviour {
 
@@ -81,6 +82,10 @@ public class PlayerCameraHolder : MonoBehaviour {
 		var factor = 1f - Mathf.Exp(-_fovMultiplicationSpeed * Time.deltaTime);
 		Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, target, factor);
 
+	}
+
+	public void SetCamera(bool active) {
+		GetComponentInChildren<CinemachineCamera>().enabled = active;
 	}
 
 }
