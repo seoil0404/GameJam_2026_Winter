@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -62,17 +63,20 @@ public class Player : MonoBehaviour {
 	public bool IsDead { get; private set; } = false;
 
 	public Vector3 PhysicalVelocity { get; private set; }
+	public EntityAnimatorController AnimatorController => _animatorController;
 
 	//======================================================================| Unity Methods
 
 	private void Awake() {
 
 		InGameManager.Instance.Player = this;
+		GetComponent<PlayerRagdoll>().Owner = this;
 
 		_collider = GetComponent<CapsuleCollider>();
 		_rigidbody = GetComponent<Rigidbody>();
 		_cameraHolder = GetComponentInChildren<PlayerCameraHolder>();
 		_animatorController = GetComponent<EntityAnimatorController>();
+		_cameraHolder.Owner = this;
 
 	}
 
@@ -96,7 +100,6 @@ public class Player : MonoBehaviour {
 		HorizontalCameraMovement();
 		UpdateInput();
 		_cameraHolder.Sprinting = _animatorController.Sprinting;
-		print(_cameraHolder.Sprinting);
 	}
 
 	private void FixedUpdate() {
@@ -108,6 +111,8 @@ public class Player : MonoBehaviour {
 	//======================================================================| Methods
 
 	private void UpdateInput() {
+
+		if (IsDead) return;
 
 		if (Input.GetKeyDown(KeyCode.C))
 			IsCrouching = !IsCrouching;
@@ -269,8 +274,17 @@ public class Player : MonoBehaviour {
 	}
 
 	private void HorizontalCameraMovement() {
+		if (IsDead) return;
 		_yaw += Input.GetAxisRaw("Mouse X") * _cameraHolder.CameraSpeed;
 		_yaw = Mathf.Repeat(_yaw, 360f);
+	}
+
+	public void Kill() {
+		
+		if (IsDead) return;
+		IsDead = true;
+		GetComponent<PlayerRagdoll>().SetRagdoll(true);
+
 	}
 
 }

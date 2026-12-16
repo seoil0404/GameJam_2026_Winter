@@ -23,12 +23,12 @@ public class PlayerCameraHolder : MonoBehaviour {
 	private float _initialFov;
 	private float _pitch;
 	private Vector3 _positionOffset;
-	private float _currentRunningLevel = 0f;
 
 	//======================================================================| Properties
 	
 	public float CameraSpeed => _cameraSpeed;
 	public float Sprinting { get; set; }
+	public Player Owner { get; set; }
 
 	//======================================================================| Unity Methods
 
@@ -47,6 +47,8 @@ public class PlayerCameraHolder : MonoBehaviour {
 	}
 
 	private void Update() {
+
+		if (Owner.IsDead) return; 
 
 		_pitch -= Input.GetAxisRaw("Mouse Y") * _cameraSpeed;
 

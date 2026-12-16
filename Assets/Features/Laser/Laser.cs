@@ -38,7 +38,7 @@ namespace Features.Laser {
 
 				var wall = hit.collider.gameObject;
 				if (wall.layer == 8) {
-					InGameManager.Instance.GameOver();
+					InGameManager.Instance.Player.Kill();
 					return;
 				}
 				if (wall.layer != mirror) return;
