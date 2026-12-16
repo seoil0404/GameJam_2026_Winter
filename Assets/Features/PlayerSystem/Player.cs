@@ -1,4 +1,4 @@
-using System;
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -22,6 +22,20 @@ public class Player : MonoBehaviour {
 	[SerializeField, Min(0f)]
 	private float _jumpForce;
 
+	[SerializeField]
+	private LayerMask _groundLayerMask = ~0;
+
+	[SerializeField, Min(0.05f)]
+	private float _groundCheckDistance = 0.2f;
+
+	[SerializeField, Range(0f, 89f)]
+	private float _maximumGroundAngle = 60f;
+
+	[SerializeField, Min(0f)]
+	private float _moveOnAirSpeed = 3f;
+
+	private readonly RaycastHit[] _groundHits = new RaycastHit[16];
+
 	private Rigidbody _rigidbody;
 	private CapsuleCollider _collider;
 	private PlayerCameraHolder _cameraHolder;
@@ -29,12 +43,16 @@ public class Player : MonoBehaviour {
 
 	private Vector2 _inputDirection;
 	private Vector3 _previousPosition;
-	
+
+	private bool _jumpRequested;
+	private bool _isJumpAscending;
+
 	private float _yaw;
 
 	//======================================================================| Properties
 
 	public bool IsSprinting { get; private set; }
+	public bool IsOnGround { get; private set; }
 
 	public bool IsCrouching {
 		get => _animatorController.IsCrouching;
@@ -42,22 +60,6 @@ public class Player : MonoBehaviour {
 	}
 
 	public Vector3 PhysicalVelocity { get; private set; }
-
-	public bool IsOnGround {
-
-		get {
-
-			var bounds = _collider.bounds;
-			var radius = Mathf.Min(bounds.extents.x, bounds.extents.z) * 0.9f;
-
-			var origin = bounds.center;
-			origin.y = bounds.min.y + radius + 0.05f;
-
-			return Physics.SphereCast(origin, radius, Vector3.down, out _, 0.075f);
-
-		}
-
-	}
 
 	//======================================================================| Unity Methods
 
@@ -73,15 +75,18 @@ public class Player : MonoBehaviour {
 	}
 
 	private void Start() {
-	
+
 		_animatorController.InitializeSpeeds(
 			_crouchingSpeed,
 			_walkingSpeed,
 			_sprintingSpeed
 		);
-		
+
 		_yaw = _rigidbody.rotation.eulerAngles.y;
 		_previousPosition = _rigidbody.position;
+
+		IsOnGround = CheckGround();
+		_animatorController.IsOnGround = IsOnGround;
 
 	}
 
@@ -104,8 +109,12 @@ public class Player : MonoBehaviour {
 			IsCrouching = !IsCrouching;
 
 		if (Input.GetKeyDown(KeyCode.Space)) {
-			if (IsCrouching) IsCrouching = false;
-			else if (IsOnGround) Jump();
+
+			if (IsCrouching)
+				IsCrouching = false;
+			else
+				_jumpRequested = true;
+
 		}
 
 		IsSprinting = Input.GetKey(KeyCode.LeftShift) && !IsCrouching;
@@ -125,7 +134,7 @@ public class Player : MonoBehaviour {
 
 		var position = _rigidbody.position;
 
-		PhysicalVelocity = 
+		PhysicalVelocity =
 			(position - _previousPosition) / Time.fixedDeltaTime;
 
 		_previousPosition = position;
@@ -150,6 +159,7 @@ public class Player : MonoBehaviour {
 				: _walkingSpeed;
 
 		var rotation = Quaternion.Euler(0f, _yaw, 0f);
+
 		var direction = rotation * new Vector3(
 			_inputDirection.x,
 			0f,
@@ -158,21 +168,100 @@ public class Player : MonoBehaviour {
 
 		_rigidbody.MoveRotation(rotation);
 
-		_rigidbody.linearVelocity = new Vector3(
-			direction.x * speed,
-			_rigidbody.linearVelocity.y,
-			direction.z * speed
+		var velocity = _rigidbody.linearVelocity;
+		var targetVelocity = direction * speed;
+
+		if (!IsOnGround) {
+
+			var factor = 1f - Mathf.Exp(
+				-_moveOnAirSpeed * Time.fixedDeltaTime
+			);
+
+			targetVelocity.x = Mathf.Lerp(
+				velocity.x,
+				targetVelocity.x,
+				factor
+			);
+
+			targetVelocity.z = Mathf.Lerp(
+				velocity.z,
+				targetVelocity.z,
+				factor
+			);
+
+		}
+
+		targetVelocity.y = velocity.y;
+
+		_rigidbody.linearVelocity = targetVelocity;
+
+	}
+
+	private bool CheckGround() {
+
+		var bounds = _collider.bounds;
+		var radius = Mathf.Min(bounds.extents.x, bounds.extents.z) * 0.9f;
+
+		var origin = bounds.center;
+		origin.y = bounds.min.y + radius + 0.05f;
+
+		var count = Physics.SphereCastNonAlloc(
+			origin,
+			radius,
+			Vector3.down,
+			_groundHits,
+			_groundCheckDistance,
+			_groundLayerMask,
+			QueryTriggerInteraction.Ignore
 		);
+
+		var minimumNormalY = Mathf.Cos(
+			_maximumGroundAngle * Mathf.Deg2Rad
+		);
+
+		for (var i = 0; i < count; i++) {
+
+			var hit = _groundHits[i];
+
+			if (hit.collider.attachedRigidbody == _rigidbody)
+				continue;
+
+			if (hit.distance <= 0f)
+				continue;
+
+			if (hit.normal.y < minimumNormalY)
+				continue;
+
+			return true;
+
+		}
+
+		return false;
+
+	}
+
+	private void UpdateFlying() {
+
+		if (_isJumpAscending && _rigidbody.linearVelocity.y <= 0f)
+			_isJumpAscending = false;
+
+		IsOnGround = !_isJumpAscending && CheckGround();
+
+		if (_jumpRequested && IsOnGround && !IsCrouching)
+			Jump();
+
+		_jumpRequested = false;
+
+		_animatorController.IsOnGround = IsOnGround;
 
 	}
 
 	private void Jump() {
+		_isJumpAscending = true;
+		IsOnGround = false;
+
 		_animatorController.Jump();
 		_rigidbody.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
-	}
-
-	private void UpdateFlying() {
-		_animatorController.IsOnGround = IsOnGround;
 	}
 
 	private void HorizontalCameraMovement() {

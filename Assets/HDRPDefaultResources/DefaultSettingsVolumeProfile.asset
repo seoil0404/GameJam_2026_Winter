@@ -236,10 +236,10 @@ MonoBehaviour:
     m_Value: 0
   cullingMode:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   cullingDistance:
     m_OverrideState: 1
-    m_Value: 1000
+    m_Value: 3000
   minSolidAngle:
     m_OverrideState: 1
     m_Value: 4
@@ -2356,7 +2356,7 @@ MonoBehaviour:
   active: 1
   quality:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 3
   enabled:
     m_OverrideState: 1
     m_Value: 1
@@ -2365,7 +2365,7 @@ MonoBehaviour:
     m_Value: 1
   tracing:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   m_MinSmoothness:
     m_OverrideState: 1
     m_Value: 0.9
@@ -2430,10 +2430,10 @@ MonoBehaviour:
     m_Value: 1
   m_RayLength:
     m_OverrideState: 1
-    m_Value: 50
+    m_Value: 100
   m_ClampValue:
     m_OverrideState: 1
-    m_Value: 100
+    m_Value: 10
   m_Denoise:
     m_OverrideState: 1
     m_Value: 1
@@ -2454,7 +2454,7 @@ MonoBehaviour:
     m_Value: 1
   bounceCount:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 8
   m_RayMaxIterationsRT:
     m_OverrideState: 1
     m_Value: 48
