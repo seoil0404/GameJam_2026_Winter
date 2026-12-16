@@ -35,8 +35,8 @@ public class LaserBeam : MonoBehaviour {
 		Gizmos.color = Color.limeGreen;
 
 		Gizmos.DrawLine(
-			transform.position + _offset,
-			transform.position + _offset + transform.forward * 2f
+			transform.position + transform.rotation * _offset,
+			transform.position + transform.rotation * _offset + transform.forward * 2f
 		);
 
 		Gizmos.color = previousColor;
@@ -48,7 +48,7 @@ public class LaserBeam : MonoBehaviour {
 	private void UpdateLaser() {
 
 		Laser laser = new(transform);
-		laser.Pos += _offset;
+		laser.Pos += transform.rotation * _offset;
 		laser.Simulate(_edges);
 
 		_lineRenderer.positionCount = _edges.Count;

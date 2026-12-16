@@ -34,9 +34,11 @@ public class PlayerRagdoll : MonoBehaviour {
 
 	public void SetRagdoll(bool enabled) {
 
-		foreach (var component in _excepted) {
+		foreach (var component in _excepted)
+			component.enabled = !enabled;
+
+		foreach (var component in _ragdollComponents)
 			component.enabled = enabled;
-		}
 
 	}
 
