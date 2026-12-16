@@ -1479,22 +1479,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1639159606622369058, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: _fovMultiplicationOnRun
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1639159606622369058, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: _fovMultiplicationSpeed
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362979784410786044, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: m_Antialiasing
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362979784410786044, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: m_RenderPostProcessing
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2370568734329845269, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: m_Name
       value: Player.Root
