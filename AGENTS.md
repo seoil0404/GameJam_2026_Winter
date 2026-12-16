@@ -51,7 +51,7 @@
 - Project name: GameJam_2026_Winter
 - Unity version: Unity 6000.7.0f1
 - Active game object:
-  - Name: Global Volume (1)
+  - Name: Player.Model
   - Tag: Untagged
-  - Layer: Default
+  - Layer: Player
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
