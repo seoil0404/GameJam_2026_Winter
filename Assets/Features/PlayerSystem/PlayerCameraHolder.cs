@@ -14,12 +14,21 @@ public class PlayerCameraHolder : MonoBehaviour {
 	[SerializeField, Min(0f)]
 	private float _cameraSpeed = 1f;
 
+	[SerializeField]
+	private float _fovMultiplicationOnRun = 1f;
+
+	[SerializeField]
+	private float _fovMultiplicationSpeed = 1f;
+
+	private float _initialFov;
 	private float _pitch;
 	private Vector3 _positionOffset;
+	private float _currentRunningLevel = 0f;
 
 	//======================================================================| Properties
 	
 	public float CameraSpeed => _cameraSpeed;
+	public float Sprinting { get; set; }
 
 	//======================================================================| Unity Methods
 
@@ -32,6 +41,8 @@ public class PlayerCameraHolder : MonoBehaviour {
 
 		Cursor.lockState = CursorLockMode.Locked;
 		Cursor.visible = false;
+
+		_initialFov = Camera.main.fieldOfView;
 
 	}
 
@@ -50,8 +61,24 @@ public class PlayerCameraHolder : MonoBehaviour {
 	}
 
 	private void LateUpdate() {
+		UpdateFov();
 		transform.position = _headBone.position
 			+ transform.parent.rotation * _positionOffset;
+	}
+
+	//======================================================================| Methods
+
+	private void UpdateFov() {
+
+		var target = Mathf.Lerp(
+			_initialFov,
+			_initialFov * _fovMultiplicationOnRun,
+			Sprinting
+		);
+
+		var factor = 1f - Mathf.Exp(-_fovMultiplicationSpeed * Time.deltaTime);
+		Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, target, factor);
+
 	}
 
 }

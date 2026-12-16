@@ -12,4 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f134f5b9dfc88334d8e035fecf2b2287, type: 3}
   m_Name: SoundLibrary
   m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
-  sounds: []
+  sounds:
+  - {fileID: 11400000, guid: 739a1ff105d36cd47bb6c94479a39153, type: 2}
+  - {fileID: 11400000, guid: 4d45a52cf38a1c642939b45c5df3608f, type: 2}
+  - {fileID: 11400000, guid: ab4503cd52744074aa1ed0eb8577aa10, type: 2}
+  - {fileID: 11400000, guid: ea3e70455ba321447a8a4618c919403e, type: 2}
+  - {fileID: 11400000, guid: 6c86d6c5bca40da46b1e9fb8957ecc23, type: 2}
