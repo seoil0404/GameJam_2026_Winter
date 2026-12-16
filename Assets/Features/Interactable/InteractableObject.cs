@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 namespace Features.Interactable {
 	public class InteractableObject: MonoBehaviour {
-		[SerializeField, Min(0f)] private float rotationDuration = 0.5f;
+		[SerializeField, Min(0f)] private float rotationDuration = 1f;
 		[SerializeField] private float rotationAngle = 90f;
 		[SerializeField] private Vector3 rotationAxis = Vector3.up;
 		[field: SerializeField] public KeyCode KeyCode = KeyCode.E;

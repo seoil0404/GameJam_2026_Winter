@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using Entity.Fsm;
 using Extension;
 using Extension.Test;
+using Features.Dying;
 using UnityEngine;
 using UnityEngine.AI;
 
 namespace Entity {
 	[RequireComponent(typeof(NavMeshAgent))]
 	[RequireComponent(typeof(EntityAnimatorController))]
-	public class EnemyBase : MonoBehaviour {
+	public class EnemyBase : DyableBase {
 
 		//==================================================|| Properties	
 
@@ -17,7 +18,7 @@ namespace Entity {
 		public IReadOnlyList<Point> Points => _points;
 		public NavMeshAgent Agent { get; private set; }
 		public float Debut { get; private set; }
-		public State State { get; private set; } = State.Patrol;
+		[field: SerializeField] public State State { get; private set; } = State.Patrol;
 		public Vector3 DebutPoint { get; private set; }
 		public EntityAnimatorController Animator { get; private set; }
 		[field: SerializeField] public EnemySetting Setting { get; private set; }
@@ -27,6 +28,7 @@ namespace Entity {
 		protected IState _stateModule => _stateMatch[State];
 		
 		//==================================================|| Fields	
+		[SerializeField] private bool _lockStateChange = false; 
 		[SerializeField] private List<Point> _points;
 		[SerializeField] private bool _hasReaction;
 		private float _debutStamp; 
@@ -37,6 +39,7 @@ namespace Entity {
 			{ State.Patrol, new Patrol()},
 			{ State.Check, new Check()},
 			{ State.Reaction, new Check()},
+			{ State.Idle, new Idle()},
 		};
 
 		//==================================================|| Methods	
@@ -56,6 +59,7 @@ namespace Entity {
 		}*/
 		
 		public void ChangeState(State pState) {
+			if (_lockStateChange) return;
 			if (State == pState) return;
 			if (!_stateMatch.TryGetValue(pState, out var module))
 				return;
@@ -235,5 +239,8 @@ namespace Entity {
 			} 
 		}
 #endif
+		public override void Kill() {
+			Destroy(gameObject);
+		}
 	}
 }

@@ -7,6 +7,11 @@ namespace Features.Interactable {
 		[SerializeField] private float _interactableRange = 10;
 		private InteractableObject _object;
 		private void Update() {
+			if (InGameManager.Instance.Player.IsDead) {
+				UIManager.Instance.Interaction.Show(false);
+				return;
+			}
+			
 			SelectUpdate();
 			UIManager.Instance.Interaction.Show(_object != null);
 
