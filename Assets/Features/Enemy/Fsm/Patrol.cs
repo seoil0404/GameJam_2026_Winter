@@ -7,7 +7,7 @@ namespace Entity.Fsm {
 		private const float _trashHold = 0.2f;
 		private const float _speed = 1.5f;  
 		private bool _increase = true;
-		private int _idx = 0;
+		private int _idx = -1;
 		private Vector3? _lastPos;
 
 		//==================================================|| Methods	
@@ -18,8 +18,11 @@ namespace Entity.Fsm {
 		public void Update(EnemyBase pTarget) {
 			var agent = pTarget.Agent;
 			if (agent.remainingDistance >= _trashHold) {
-				if (agent.velocity.magnitude < 0.1f) 
+				/*
+				if (agent.velocity.magnitude < 0.01f) {
 					SetNext(pTarget);
+				}
+				*/
 				return;
 			}
 			
@@ -63,10 +66,14 @@ namespace Entity.Fsm {
 			_idx += delta;
 
 			if (_idx < 0 || _idx >= pTarget.Points.Count) {
-				_idx -= 2 * delta;
-				_increase = !_increase;
+				if (pTarget.CycleMove) {
+					_idx = 0;
+				}
+				else {
+					_idx -= 2 * delta;
+					_increase = !_increase;	
+				}
 			}
-
 			pTarget.Agent.SetDestination(pTarget.Points[_idx].transform.position);		
 		} 
 	}

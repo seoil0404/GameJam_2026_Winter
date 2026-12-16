@@ -96,7 +96,6 @@ public class Player : MonoBehaviour {
 		HorizontalCameraMovement();
 		UpdateInput();
 		_cameraHolder.Sprinting = _animatorController.Sprinting;
-		print(_cameraHolder.Sprinting);
 	}
 
 	private void FixedUpdate() {

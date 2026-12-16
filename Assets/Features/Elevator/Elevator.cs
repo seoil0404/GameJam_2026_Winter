@@ -26,11 +26,13 @@ public class Elevator : MonoBehaviour
 
     public void Open()
     {
+        AudioManager.PlaySfxAt(SoundId.OpenElevator, transform.position);
         animator.SetTrigger("Open");
     }
 
     public void Close()
     {
+        AudioManager.PlaySfxAt(SoundId.OpenElevator, transform.position);
         animator.SetTrigger("Close");
     }
 

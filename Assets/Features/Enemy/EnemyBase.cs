@@ -22,6 +22,7 @@ namespace Entity {
 		public EntityAnimatorController Animator { get; private set; }
 		[field: SerializeField] public EnemySetting Setting { get; private set; }
 		[field: SerializeField] public Transform Head { get; private set; }
+		[field: SerializeField] public bool CycleMove { get; private set; }
 		
 		protected IState _stateModule => _stateMatch[State];
 		
