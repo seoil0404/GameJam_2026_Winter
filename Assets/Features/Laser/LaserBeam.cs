@@ -25,7 +25,7 @@ public class LaserBeam : MonoBehaviour {
 		_lineRenderer = GetComponent<LineRenderer>();
 	}
 
-	private void Update() {
+	private void FixedUpdate() {
 		UpdateLaser();
 	}
 
