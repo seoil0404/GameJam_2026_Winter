@@ -14,12 +14,17 @@ public class PlayerCameraHolder : MonoBehaviour {
 	[SerializeField, Min(0f)]
 	private float _cameraSpeed = 1f;
 
+	[SerializeField]
+	private float _fovMultiplicationOnRun = 1f;
+
+	private float _initialFov;
 	private float _pitch;
 	private Vector3 _positionOffset;
 
 	//======================================================================| Properties
 	
 	public float CameraSpeed => _cameraSpeed;
+	public bool IsRunning { get; set; }
 
 	//======================================================================| Unity Methods
 
