@@ -4,4 +4,6 @@ using System;
 public enum SceneType {
 	SampleScene,
 	BaeTestScene,
+	Seoil0404sRoom,
+	BaeTestScene2,
 }
