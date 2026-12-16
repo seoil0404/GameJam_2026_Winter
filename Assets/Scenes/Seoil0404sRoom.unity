@@ -1019,11 +1019,6 @@ MonoBehaviour:
   m_AreaLightEmissiveMeshShadowCastingMode: 0
   m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
   m_AreaLightEmissiveMeshLayer: -1
---- !u!4 &1025306078 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3074653276454383765, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-  m_PrefabInstance: {fileID: 4195765396971264239}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1054231686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1459,55 +1454,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 947304ecb6ac8b0479b0df359cf0e389, type: 3}
---- !u!1 &1529776345
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1529776346}
-  - component: {fileID: 1529776347}
-  m_Layer: 8
-  m_Name: PlayerTPCameraHolder
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1529776346
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1529776345}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2145118478}
-  m_Father: {fileID: 2104692571}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1529776347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1529776345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 843bf644bc7cf2a47a70767a38ecb1fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerTPCameraHolder
-  _speed: 20
-  _height: 3
-  _distance: 2
-  _target: {fileID: 1025306078}
 --- !u!1001 &1881143495
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1565,100 +1511,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7766b5f7787e5a74092be68bc4198016, type: 3}
---- !u!4 &2104692571 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6152245496582295181, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-  m_PrefabInstance: {fileID: 4195765396971264239}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2145118477
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2145118478}
-  - component: {fileID: 2145118480}
-  - component: {fileID: 2145118481}
-  m_Layer: 8
-  m_Name: PlayerTPVC
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2145118478
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145118477}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.6555718, y: 0.2650012, z: 0.2650012, w: 0.6555718}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1529776346}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2145118480
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145118477}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
-  Priority:
-    Enabled: 0
-    m_Value: 0
-  OutputChannel: 1
-  StandbyUpdate: 2
-  m_StreamingVersion: 20241001
-  m_LegacyPriority: 0
-  Target:
-    TrackingTarget: {fileID: 1025306078}
-    LookAtTarget: {fileID: 0}
-    CustomLookAtTarget: 0
-  Lens:
-    FieldOfView: 70
-    OrthographicSize: 10
-    NearClipPlane: 0.1
-    FarClipPlane: 5000
-    Dutch: 0
-    ModeOverride: 0
-    PhysicalProperties:
-      GateFit: 2
-      SensorSize: {x: 21.946, y: 16.002}
-      LensShift: {x: 0, y: 0}
-      FocusDistance: 10
-      Iso: 200
-      ShutterSpeed: 0.005
-      Aperture: 16
-      BladeCount: 5
-      Curvature: {x: 2, y: 11}
-      BarrelClipping: 0.25
-      Anamorphism: 0
-  BlendHint: 0
---- !u!114 &2145118481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145118477}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
-  LookAtOffset: {x: 0, y: 0.87, z: 0}
 --- !u!1001 &616509877572442518
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1728,9 +1580,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player.Root
       objectReference: {fileID: 0}
-    - target: {fileID: 3654846594436250911, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      propertyPath: Lens.FieldOfView
-      value: 70
+    - target: {fileID: 4140834483328589032, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
+      propertyPath: LookAtOffset.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6152245496582295181, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1774,10 +1626,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 6152245496582295181, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1529776346}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
 --- !u!1660057539 &9223372036854775807

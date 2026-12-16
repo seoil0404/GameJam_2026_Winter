@@ -1,9 +1,10 @@
+using Features.Dying;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
 [RequireComponent(typeof(EntityAnimatorController))]
-public class Player : MonoBehaviour {
+public class Player : DyableBase {
 
 	//======================================================================| Fields
 
@@ -287,8 +288,7 @@ public class Player : MonoBehaviour {
 		_yaw = Mathf.Repeat(_yaw, 360f);
 	}
 
-	public void Kill() {
-		
+	public override void Kill() {
 		if (IsDead) return;
 		IsDead = true;
 		GetComponent<PlayerRagdoll>().SetRagdoll(true);

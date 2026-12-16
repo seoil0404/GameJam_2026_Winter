@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using Entity.Fsm;
 using Extension;
 using Extension.Test;
+using Features.Dying;
 using UnityEngine;
 using UnityEngine.AI;
 
 namespace Entity {
 	[RequireComponent(typeof(NavMeshAgent))]
 	[RequireComponent(typeof(EntityAnimatorController))]
-	public class EnemyBase : MonoBehaviour {
+	public class EnemyBase : DyableBase {
 
 		//==================================================|| Properties	
 
@@ -238,5 +239,8 @@ namespace Entity {
 			} 
 		}
 #endif
+		public override void Kill() {
+			Destroy(gameObject);
+		}
 	}
 }
