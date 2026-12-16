@@ -40,6 +40,7 @@ public class Player : MonoBehaviour {
 	private Rigidbody _rigidbody;
 	private CapsuleCollider _collider;
 	private PlayerCameraHolder _cameraHolder;
+	private PlayerTPCameraHolder _tpCameraHolder;
 	private EntityAnimatorController _animatorController;
 
 	private Vector2 _inputDirection;
@@ -74,6 +75,7 @@ public class Player : MonoBehaviour {
 
 		_collider = GetComponent<CapsuleCollider>();
 		_rigidbody = GetComponent<Rigidbody>();
+		_tpCameraHolder = GetComponentInChildren<PlayerTPCameraHolder>();
 		_cameraHolder = GetComponentInChildren<PlayerCameraHolder>();
 		_animatorController = GetComponent<EntityAnimatorController>();
 		_cameraHolder.Owner = this;
@@ -81,6 +83,9 @@ public class Player : MonoBehaviour {
 	}
 
 	private void Start() {
+
+		_cameraHolder.SetCamera(true);
+		_tpCameraHolder.SetCamera(false);
 
 		_animatorController.InitializeSpeeds(
 			_crouchingSpeed,
@@ -112,7 +117,12 @@ public class Player : MonoBehaviour {
 
 	private void UpdateInput() {
 
-		if (IsDead) return;
+		if (IsDead) {
+			_inputDirection = Vector2.zero;
+			_jumpRequested = false;
+			IsCrouching = false;
+			return;
+		}
 
 		if (Input.GetKeyDown(KeyCode.C))
 			IsCrouching = !IsCrouching;
@@ -284,6 +294,9 @@ public class Player : MonoBehaviour {
 		if (IsDead) return;
 		IsDead = true;
 		GetComponent<PlayerRagdoll>().SetRagdoll(true);
+
+		_cameraHolder.SetCamera(false);
+		_tpCameraHolder.SetCamera(true);
 
 	}
 
