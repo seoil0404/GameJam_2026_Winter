@@ -1019,6 +1019,11 @@ MonoBehaviour:
   m_AreaLightEmissiveMeshShadowCastingMode: 0
   m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
   m_AreaLightEmissiveMeshLayer: -1
+--- !u!4 &1025306078 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3074653276454383765, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
+  m_PrefabInstance: {fileID: 4195765396971264239}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1054231686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1502,7 +1507,7 @@ MonoBehaviour:
   _speed: 20
   _height: 3
   _distance: 2
-  _target: {fileID: 2104692571}
+  _target: {fileID: 1025306078}
 --- !u!1001 &1881143495
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -117,7 +117,12 @@ public class Player : MonoBehaviour {
 
 	private void UpdateInput() {
 
-		if (IsDead) return;
+		if (IsDead) {
+			_inputDirection = Vector2.zero;
+			_jumpRequested = false;
+			IsCrouching = false;
+			return;
+		}
 
 		if (Input.GetKeyDown(KeyCode.C))
 			IsCrouching = !IsCrouching;

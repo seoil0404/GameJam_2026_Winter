@@ -21,6 +21,7 @@ public class PlayerTPCameraHolder : MonoBehaviour {
 
 		_currentAngle += _speed * Time.deltaTime;
 
+		transform.rotation = Quaternion.identity;
 		transform.position = _target.position;
 		transform.position += Vector3.up * _height;
 		transform.position += Quaternion.Euler(0f, _currentAngle, 0f) * Vector3.forward * _distance;
