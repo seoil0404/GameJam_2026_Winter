@@ -1242,9 +1242,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: JijiBeamEnemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5232429184756618660, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
+      propertyPath: _lockStateChange
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5232429184756618660, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
+      propertyPath: <State>k__BackingField
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6929377151422696207, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.73
+      value: -8.92
       objectReference: {fileID: 0}
     - target: {fileID: 6929377151422696207, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1433,9 +1441,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: JijiBeamEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5232429184756618660, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
+      propertyPath: _lockStateChange
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5232429184756618660, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
+      propertyPath: <State>k__BackingField
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6929377151422696207, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.737
+      value: 9.15
       objectReference: {fileID: 0}
     - target: {fileID: 6929377151422696207, guid: be3a39d94bd17a648b64e37a479b16b8, type: 3}
       propertyPath: m_LocalPosition.y
