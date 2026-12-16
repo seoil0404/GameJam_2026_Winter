@@ -24,11 +24,13 @@ public abstract class PlanarMirrorRenderer : MonoBehaviour {
 	private const int MaxBounces = 5;
 	private const int SecondaryPassBudget = 20;
 	private const int TextureStep = 32;
-	private const float OcclusionSampleInset = .9f;
+	private const int OcclusionGrid = 5;
+	private const int OcclusionEdgeSamples = 24;
 	private const float OcclusionSurfaceOffset = .02f;
 	[NoAutoStaticsCleanup] private static readonly List<PlanarMirrorRenderer> Mirrors = new();
 	private static bool _isRenderingMirrors;
 	[NoAutoStaticsCleanup] private static readonly RaycastHit[] OcclusionHits = new RaycastHit[16];
+	[NoAutoStaticsCleanup] private static readonly Vector2[] OcclusionSamples = CreateOcclusionSamples();
 	private static readonly int ReflectionTexture = Shader.PropertyToID("_PlanarReflection");
 	private static readonly int ReflectionMatrix = Shader.PropertyToID("_PlanarViewProjection");
 	private static readonly int ReflectionValid = Shader.PropertyToID("_PlanarValid");
@@ -128,7 +130,7 @@ public abstract class PlanarMirrorRenderer : MonoBehaviour {
 			cameraPasses.Add(viewCamera, passes);
 		}
 		ReflectionPass pass = passes[depth] ??= new ReflectionPass();
-		PrepareCamera(pass, viewCamera, source, projection, viewport);
+		Matrix4x4 crop = PrepareCamera(pass, viewCamera, source, projection, viewport);
 		Camera reflectionCamera = pass.Camera;
 		var request = new RenderPipeline.StandardRequest { destination = pass.Texture };
 		if (!RenderPipeline.SupportsRenderRequest(reflectionCamera, request)) {
@@ -146,7 +148,8 @@ public abstract class PlanarMirrorRenderer : MonoBehaviour {
 
 		Vector3 cameraPoint = reflectedView.MultiplyPoint(point + normal * .005f);
 		Vector3 cameraNormal = reflectedView.MultiplyVector(normal).normalized;
-		reflectionCamera.projectionMatrix = reflectionCamera.CalculateObliqueMatrix(new Vector4(
+		reflectionCamera.projectionMatrix = projection;
+		reflectionCamera.projectionMatrix = crop * reflectionCamera.CalculateObliqueMatrix(new Vector4(
 			cameraNormal.x, cameraNormal.y, cameraNormal.z, -Vector3.Dot(cameraPoint, cameraNormal)));
 
 		Plane[] reflectedFrustum = remaining > 1 ? GeometryUtility.CalculateFrustumPlanes(reflectionCamera) : null;
@@ -182,34 +185,61 @@ public abstract class PlanarMirrorRenderer : MonoBehaviour {
 		int axisB = (thin + 2) % 3;
 		Matrix4x4 toWorld = face.localToWorldMatrix;
 
-		for (int i = -1; i <= 1; i++) {
-			for (int j = -1; j <= 1; j++) {
-				Vector3 sample = local.center;
-				sample[axisA] += extents[axisA] * i * OcclusionSampleInset;
-				sample[axisB] += extents[axisB] * j * OcclusionSampleInset;
-				Vector3 target = toWorld.MultiplyPoint3x4(sample) + normal * OcclusionSurfaceOffset;
+		foreach (Vector2 uv in OcclusionSamples) {
+			Vector3 sample = local.center;
+			sample[axisA] += extents[axisA] * uv.x;
+			sample[axisB] += extents[axisB] * uv.y;
+			Vector3 target = toWorld.MultiplyPoint3x4(sample) + normal * OcclusionSurfaceOffset;
 
-				Vector3 start = eye;
-				if (parentPlane.HasValue) {
-					var ray = new Ray(eye, target - eye);
-					if (parentPlane.Value.Raycast(ray, out float enter))
-						start = ray.GetPoint(enter + OcclusionSurfaceOffset);
-				}
-
-				Vector3 delta = target - start;
-				float length = delta.magnitude;
-				if (length < 1e-4f)
-					return false;
-				int count = Physics.RaycastNonAlloc(start, delta / length, OcclusionHits, length, occluders,
-					QueryTriggerInteraction.Ignore);
-				bool blocked = false;
-				for (int k = 0; k < count && !blocked; k++)
-					blocked = !OcclusionHits[k].collider.transform.IsChildOf(transform);
-				if (!blocked)
-					return false;
+			Vector3 start = eye;
+			if (parentPlane.HasValue) {
+				var ray = new Ray(eye, target - eye);
+				if (parentPlane.Value.Raycast(ray, out float enter))
+					start = ray.GetPoint(enter + OcclusionSurfaceOffset);
 			}
+
+			Vector3 delta = target - start;
+			float length = delta.magnitude;
+			if (length < 1e-4f)
+				return false;
+			int count = Physics.RaycastNonAlloc(start, delta / length, OcclusionHits, length, occluders,
+				QueryTriggerInteraction.Ignore);
+			bool blocked = false;
+			for (int k = 0; k < count && !blocked; k++)
+				blocked = BlocksSample(OcclusionHits[k].collider, target);
+			if (!blocked)
+				return false;
 		}
 		return true;
+	}
+
+	private static Vector2[] CreateOcclusionSamples() {
+		var samples = new List<Vector2> { Vector2.zero };
+		for (int i = 0; i <= OcclusionEdgeSamples; i++) {
+			float t = i * 2f / OcclusionEdgeSamples - 1f;
+			samples.Add(new Vector2(t, -1f));
+			samples.Add(new Vector2(t, 1f));
+			if (i > 0 && i < OcclusionEdgeSamples) {
+				samples.Add(new Vector2(-1f, t));
+				samples.Add(new Vector2(1f, t));
+			}
+		}
+		for (int i = 1; i < OcclusionGrid - 1; i++) {
+			for (int j = 1; j < OcclusionGrid - 1; j++) {
+				var uv = new Vector2(i * 2f / (OcclusionGrid - 1) - 1f, j * 2f / (OcclusionGrid - 1) - 1f);
+				if (uv != Vector2.zero)
+					samples.Add(uv);
+			}
+		}
+		return samples.ToArray();
+	}
+
+	private bool BlocksSample(Collider hit, Vector3 target) {
+		if (hit.transform.IsChildOf(transform))
+			return false;
+		if (hit is MeshCollider { convex: false })
+			return true;
+		return (hit.ClosestPoint(target) - target).sqrMagnitude > 1e-6f;
 	}
 
 	private static bool TryGetViewportRect(MeshRenderer face, Matrix4x4 viewProjection, out Rect viewport) {
@@ -241,7 +271,7 @@ public abstract class PlanarMirrorRenderer : MonoBehaviour {
 		return xMax > xMin && yMax > yMin;
 	}
 
-	private void PrepareCamera(ReflectionPass pass, Camera viewCamera, Camera source, Matrix4x4 projection, Rect viewport) {
+	private Matrix4x4 PrepareCamera(ReflectionPass pass, Camera viewCamera, Camera source, Matrix4x4 projection, Rect viewport) {
 		if (!pass.Camera) {
 			var cameraObject = new GameObject("Planar Mirror Camera") { hideFlags = HideFlags.HideAndDontSave };
 			pass.Camera = cameraObject.AddComponent<Camera>();
@@ -287,6 +317,7 @@ public abstract class PlanarMirrorRenderer : MonoBehaviour {
 		reflectionCamera.cameraType = CameraType.Game;
 		reflectionCamera.targetTexture = pass.Texture;
 		reflectionCamera.rect = new Rect(0f, 0f, 1f, 1f);
+		reflectionCamera.aspect = fullWidth / fullHeight;
 		reflectionCamera.projectionMatrix = croppedProjection;
 		reflectionCamera.ResetCullingMatrix();
 		reflectionCamera.allowMSAA = false;
@@ -297,6 +328,7 @@ public abstract class PlanarMirrorRenderer : MonoBehaviour {
 		cameraData.customRenderingSettings = true;
 		cameraData.renderingPathCustomFrameSettingsOverrideMask.mask[(uint)FrameSettingsField.Postprocess] = true;
 		cameraData.renderingPathCustomFrameSettings.SetEnabled(FrameSettingsField.Postprocess, false);
+		return crop;
 	}
 
 	private static bool TextureFits(int size, int needed, int max) =>
