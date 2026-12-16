@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Features.Dying;
 using UnityEngine;
 
 namespace Features.Laser {
@@ -38,8 +39,8 @@ namespace Features.Laser {
 				result.Add(pos);
 
 				var wall = hit.collider.gameObject;
-				if (wall.layer == 8) {
-					InGameManager.Instance.Player.Kill();
+				if (wall.TryGetComponent<DyableBase>(out var entity)) {
+					entity.Kill();
 					return;
 				}
 				if (wall.layer == glass) {
