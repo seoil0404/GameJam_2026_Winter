@@ -21,13 +21,14 @@ namespace Features.Laser {
 			result.Clear();
 
 			var mirror = LayerMask.NameToLayer("Mirror");
+			var glass = LayerMask.NameToLayer("Glass");
 			
 			var dir = Rotation * Vector3.forward;
 			result.Add(Pos);
 			var pos = Pos;
 			
 			for(int i = 0; i < pMaxDepth; i++) {
-				if (!Physics.Raycast(pos, dir, out var hit, ~LayerMask.NameToLayer("Glass"))) {
+				if (!Physics.Raycast(pos, dir, out var hit)) {
 					//TODO: FIX PROCESS INFINITE RAY
 					result.Add(pos + dir * 100);
 					return;
@@ -38,8 +39,12 @@ namespace Features.Laser {
 
 				var wall = hit.collider.gameObject;
 				if (wall.layer == 8) {
-					InGameManager.Instance.GameOver();
+					InGameManager.Instance.Player.Kill();
 					return;
+				}
+				if (wall.layer == glass) {
+					pos += 0.3f * dir;
+					continue; 
 				}
 				if (wall.layer != mirror) return;
 

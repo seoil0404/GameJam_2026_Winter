@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -39,6 +40,7 @@ public class Player : MonoBehaviour {
 	private Rigidbody _rigidbody;
 	private CapsuleCollider _collider;
 	private PlayerCameraHolder _cameraHolder;
+	private PlayerTPCameraHolder _tpCameraHolder;
 	private EntityAnimatorController _animatorController;
 
 	private Vector2 _inputDirection;
@@ -62,21 +64,28 @@ public class Player : MonoBehaviour {
 	public bool IsDead { get; private set; } = false;
 
 	public Vector3 PhysicalVelocity { get; private set; }
+	public EntityAnimatorController AnimatorController => _animatorController;
 
 	//======================================================================| Unity Methods
 
 	private void Awake() {
 
 		InGameManager.Instance.Player = this;
+		GetComponent<PlayerRagdoll>().Owner = this;
 
 		_collider = GetComponent<CapsuleCollider>();
 		_rigidbody = GetComponent<Rigidbody>();
+		_tpCameraHolder = GetComponentInChildren<PlayerTPCameraHolder>();
 		_cameraHolder = GetComponentInChildren<PlayerCameraHolder>();
 		_animatorController = GetComponent<EntityAnimatorController>();
+		_cameraHolder.Owner = this;
 
 	}
 
 	private void Start() {
+
+		_cameraHolder.SetCamera(true);
+		_tpCameraHolder.SetCamera(false);
 
 		_animatorController.InitializeSpeeds(
 			_crouchingSpeed,
@@ -107,6 +116,13 @@ public class Player : MonoBehaviour {
 	//======================================================================| Methods
 
 	private void UpdateInput() {
+
+		if (IsDead) {
+			_inputDirection = Vector2.zero;
+			_jumpRequested = false;
+			IsCrouching = false;
+			return;
+		}
 
 		if (Input.GetKeyDown(KeyCode.C))
 			IsCrouching = !IsCrouching;
@@ -268,8 +284,20 @@ public class Player : MonoBehaviour {
 	}
 
 	private void HorizontalCameraMovement() {
+		if (IsDead) return;
 		_yaw += Input.GetAxisRaw("Mouse X") * _cameraHolder.CameraSpeed;
 		_yaw = Mathf.Repeat(_yaw, 360f);
+	}
+
+	public void Kill() {
+		
+		if (IsDead) return;
+		IsDead = true;
+		GetComponent<PlayerRagdoll>().SetRagdoll(true);
+
+		_cameraHolder.SetCamera(false);
+		_tpCameraHolder.SetCamera(true);
+
 	}
 
 }

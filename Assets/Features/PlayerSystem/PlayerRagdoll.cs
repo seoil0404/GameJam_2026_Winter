@@ -12,8 +12,7 @@ public class PlayerRagdoll : MonoBehaviour {
 	private Rigidbody[] _rigidbodies;
 	private Collider[] _colliders;
 
-	private MonoBehaviour[] _excepted;
-	private MonoBehaviour[] _ragdollComponents;
+	public Player Owner { get; set; }
 
 	private void Start() {
 		_rigidbodies = GetComponentsInChildren<Rigidbody>()
@@ -22,23 +21,20 @@ public class PlayerRagdoll : MonoBehaviour {
 		_colliders = GetComponentsInChildren<Collider>()
 			.Except(_exceptedColliders)
 			.ToArray();
-		_excepted = _exceptedRigidbodies
-			.Cast<MonoBehaviour>()
-			.Concat(_exceptedColliders.Cast<MonoBehaviour>())
-			.ToArray();
-		_ragdollComponents = _rigidbodies
-			.Cast<MonoBehaviour>()
-			.Concat(_colliders.Cast<MonoBehaviour>())
-			.ToArray();
+		SetRagdoll(false);
 	}
 
 	public void SetRagdoll(bool enabled) {
 
-		foreach (var component in _excepted)
-			component.enabled = !enabled;
+		Owner.AnimatorController.TargetAnimator.enabled = !enabled;	
+		
+		foreach (var rigidbody in _rigidbodies) {
+			rigidbody.isKinematic = !enabled;
+		}
 
-		foreach (var component in _ragdollComponents)
-			component.enabled = enabled;
+		foreach (var collider in _colliders) {
+			collider.enabled = enabled;
+		}
 
 	}
 

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.Cinemachine;
+using UnityEngine;
 
 public class PlayerCameraHolder : MonoBehaviour {
 
@@ -23,12 +24,12 @@ public class PlayerCameraHolder : MonoBehaviour {
 	private float _initialFov;
 	private float _pitch;
 	private Vector3 _positionOffset;
-	private float _currentRunningLevel = 0f;
 
 	//======================================================================| Properties
 	
 	public float CameraSpeed => _cameraSpeed;
 	public float Sprinting { get; set; }
+	public Player Owner { get; set; }
 
 	//======================================================================| Unity Methods
 
@@ -47,6 +48,8 @@ public class PlayerCameraHolder : MonoBehaviour {
 	}
 
 	private void Update() {
+
+		if (Owner.IsDead) return; 
 
 		_pitch -= Input.GetAxisRaw("Mouse Y") * _cameraSpeed;
 
@@ -79,6 +82,10 @@ public class PlayerCameraHolder : MonoBehaviour {
 		var factor = 1f - Mathf.Exp(-_fovMultiplicationSpeed * Time.deltaTime);
 		Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, target, factor);
 
+	}
+
+	public void SetCamera(bool active) {
+		GetComponentInChildren<CinemachineCamera>().enabled = active;
 	}
 
 }

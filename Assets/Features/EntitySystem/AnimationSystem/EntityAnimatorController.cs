@@ -61,6 +61,7 @@ public class EntityAnimatorController : MonoBehaviour {
 	public float SprintingSpeed { get; private set; }
 
 	public float Sprinting => _targetAnimator.GetFloat(_sprintingHash);
+	public Animator TargetAnimator => _targetAnimator;
 
 	//======================================================================| Unity Methods
 
