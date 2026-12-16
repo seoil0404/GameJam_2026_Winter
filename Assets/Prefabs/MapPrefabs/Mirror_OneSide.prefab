@@ -70,6 +70,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingleSidedPlanarMirror
   reflectionBounces: 2
   resolutionScale: 0.5
+  occlusionTest: 1
+  occluders:
+    serializedVersion: 2
+    m_Bits: 4294967295
   frontFace: {fileID: 5080986142476173682}
 --- !u!1 &5160284932633693058
 GameObject:
@@ -82,7 +86,7 @@ GameObject:
   - component: {fileID: 8857281690166933189}
   - component: {fileID: 6797154803456666260}
   - component: {fileID: 5080986142476173682}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Mirror Face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
