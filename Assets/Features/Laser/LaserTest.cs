@@ -1,3 +1,4 @@
+using System;
 using Extension.Test;
 using UnityEngine;
 
@@ -14,6 +15,10 @@ namespace Features.Laser {
 			render.textureMode = LineTextureMode.Tile;
 			render.textureScale = Vector2.one;
 			render.positionCount = temp.Length;
+		}
+
+		private void Update() {
+			Vim(30);
 		}
 	}
 }

@@ -20,7 +20,7 @@ namespace Features.Interactable {
 
 		private void SelectUpdate() {
 			var dir = transform.rotation * Vector3.forward;
-			if (!Physics.Raycast(transform.position + Vector3.up * Player.Height, dir, out var hit, _interactableRange, ~LayerMask.NameToLayer("Player"))) {
+			if (!Physics.Raycast(transform.position, dir, out var hit, _interactableRange, ~LayerMask.NameToLayer("Player"))) {
 				_object = null;
 				return;
 			}
@@ -41,7 +41,7 @@ namespace Features.Interactable {
 
 		private void OnDrawGizmos() {
 			Gizmos.color = Color.red;
-			Gizmos.DrawRay(transform.position + Vector3.up * Player.Height, transform.rotation * Vector3.forward * _interactableRange);
+			Gizmos.DrawRay(transform.position, transform.rotation * Vector3.forward * _interactableRange);
 		}
 	}
 }

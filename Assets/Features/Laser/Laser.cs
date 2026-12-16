@@ -35,7 +35,7 @@ namespace Features.Laser {
 				if (wall.layer != mirror) return result;
 
 				dir *= -1;
-				var axis = wall.transform.rotation * Vector3.up;
+				var axis = wall.transform.rotation * Vector3.forward;
 				dir = Quaternion.AngleAxis(180, axis) * dir;
 			}
 			

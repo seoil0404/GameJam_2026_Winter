@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92552b9a20d20354a89db7b57e564ed8, type: 3}
+  m_Name: Crouching
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: 6ddc234f641c2724cbeb30295c0e95e0, type: 3}
+  - {fileID: 8300000, guid: 321b297fb45f62c4598fd785a1fe39f0, type: 3}
+  - {fileID: 8300000, guid: 73d06fa14aa92b24a9b616de7e1d0e1f, type: 3}
+  - {fileID: 8300000, guid: 3902e38a5e9341048ad13d2c123284bb, type: 3}
+  - {fileID: 8300000, guid: d435499f705706c4898addc9c0ca6ccf, type: 3}
+  - {fileID: 8300000, guid: 0bf8d31d777e78e4cb40d3f3c1a5e1e8, type: 3}
+  - {fileID: 8300000, guid: 80f01bb3a50c197448be63fe25e710f0, type: 3}
+  category: 1
+  volume: 1
+  volumeVariance: 0
+  pitch: 1
+  pitchVariance: 0
+  loop: 0
+  spatialBlend: 0
+  minDistance: 1
+  maxDistance: 30
+  rolloffMode: 0
+  cooldown: 0
+  maxInstances: 0
+  duckBgm: 0
