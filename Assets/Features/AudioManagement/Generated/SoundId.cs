@@ -2,4 +2,5 @@
 public enum SoundId
 {
 	None = 0,
+	LaserSoundData = 97127067,
 }

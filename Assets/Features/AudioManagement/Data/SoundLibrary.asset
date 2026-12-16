@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f134f5b9dfc88334d8e035fecf2b2287, type: 3}
   m_Name: SoundLibrary
   m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
-  sounds: []
+  sounds:
+  - {fileID: 11400000, guid: ab4503cd52744074aa1ed0eb8577aa10, type: 2}

@@ -13,11 +13,16 @@ namespace Features.Laser {
 			Rotation = pRotation;
 		}
 
-		public List<Vector3> Simulate(int pMaxDepth = 30) {
+		// 리스트 있는거 받아서 거따 체우는걸로 바꿈
+		// 원래껀 아래에 레핑해놓음
+		public void Simulate(IList<Vector3> result, int pMaxDepth = 30) {
+
+			if (result == null) return;
+			result.Clear();
+
 			var mirror = LayerMask.NameToLayer("Mirror");
 			
 			var dir = Rotation * Vector3.forward;
-			var result = new List<Vector3>();
 			result.Add(Pos);
 			var pos = Pos;
 			
@@ -25,20 +30,32 @@ namespace Features.Laser {
 				if (!Physics.Raycast(pos, dir, out var hit)) {
 					//TODO: FIX PROCESS INFINITE RAY
 					result.Add(pos + dir * 100);
-					return result;
+					return;
 				}
 				
 				pos = hit.point;
 				result.Add(pos);
 
 				var wall = hit.collider.gameObject;
-				if (wall.layer != mirror) return result;
+				Debug.Log(wall.gameObject.name);
+				if (wall.layer == 8) {
+					InGameManager.Instance.GameOver();
+					return;
+				}
+				if (wall.layer != mirror) return;
 
 				dir *= -1;
-				var axis = wall.transform.rotation * Vector3.up;
+				var axis = wall.transform.rotation * Vector3.forward;
 				dir = Quaternion.AngleAxis(180, axis) * dir;
+				Debug.Log(dir);
 			}
 			
+			return;
+		}
+
+		public List<Vector3> Simulate(int pMaxDepth = 30) {
+			List<Vector3> result = new();
+			Simulate(result, pMaxDepth);
 			return result;
 		}
 	}
