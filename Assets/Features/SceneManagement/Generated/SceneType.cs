@@ -6,4 +6,5 @@ public enum SceneType {
 	BaeTestScene,
 	Seoil0404sRoom,
 	BaeTestScene2,
+	Stage_FakeMirror,
 }

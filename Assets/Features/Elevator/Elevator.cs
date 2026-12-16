@@ -15,6 +15,12 @@ public class Elevator : MonoBehaviour
 
     private void Start()
     {
+        StartCoroutine(StartDelay());
+    }
+
+    private IEnumerator StartDelay()
+    {
+        yield return new WaitForSeconds(2f);
         Open();
     }
 
@@ -32,9 +38,16 @@ public class Elevator : MonoBehaviour
     {
         if(elevatorType == ElevatorType.End)
         {
-            Close();
-            StartCoroutine(MoveScene());
+            StartCoroutine(ObservedDelay());
         }
+    }
+
+    private IEnumerator ObservedDelay()
+    {
+        yield return new WaitForSeconds(2f);
+
+        Close();
+        StartCoroutine(MoveScene());
     }
 
     private IEnumerator MoveScene()
