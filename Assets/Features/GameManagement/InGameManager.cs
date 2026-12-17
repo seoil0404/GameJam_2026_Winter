@@ -12,8 +12,7 @@ public class InGameManager : MonoSingleton<InGameManager> {
 	}
 
 	public void OnDetected() {
-		InGameManager.Instance.Player.KillBySus();
-		AudioManager.PlaySfx(SoundId.Detected);
+		if (!Player.KillBySus()) return;
 		StartCoroutine(Detect());
 	}
 
