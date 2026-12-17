@@ -1,6 +1,7 @@
 ﻿using Extension;
 using Features.UI;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class InGameManager : MonoSingleton<InGameManager> {
 	protected override bool IsNarrowSingleton => true;
@@ -20,7 +21,7 @@ public class InGameManager : MonoSingleton<InGameManager> {
 	private void Update() {
 		if (Player.IsDead) {
 			if (Input.GetKeyDown(KeyCode.Mouse0)) {
-
+				SceneController.LoadScene()
 			}
 		}
 	}
