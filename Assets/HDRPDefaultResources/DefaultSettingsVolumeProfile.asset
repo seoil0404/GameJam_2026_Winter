@@ -2487,7 +2487,7 @@ MonoBehaviour:
     m_Value: 1.77
   directLightingStrength:
     m_OverrideState: 1
-    m_Value: 0.952
+    m_Value: 0.376
   radius:
     m_OverrideState: 1
     m_Value: 2
@@ -2510,7 +2510,7 @@ MonoBehaviour:
       m_Bits: 4294967295
   specularOcclusion:
     m_OverrideState: 1
-    m_Value: 0.701
+    m_Value: 0.597
   occluderMotionRejection:
     m_OverrideState: 1
     m_Value: 1

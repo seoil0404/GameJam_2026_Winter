@@ -189,12 +189,12 @@ MonoBehaviour:
   _maximumGroundAngle: 60
   _moveOnAirSpeed: 3
   _dyingEffect: {fileID: 5457919288052384340, guid: 2d49ac4dcdac52a4fad45362b9a5cc09, type: 3}
-  _cameraShakeDuration: 0.5
-  _cameraShakeForce: 5
   _dyingSerif:
   - {fileID: 11400000, guid: 5a4a6d7676bc5ff4b9f619e09a632f7a, type: 2}
   - {fileID: 11400000, guid: 684c7afc6439ba146a5696c3e0deeb44, type: 2}
   - {fileID: 11400000, guid: 43e41de14c83875409411df6d0d2890b, type: 2}
+  _cameraShakeDuration: 0.5
+  _cameraShakeForce: 5
 --- !u!54 &4280869633316504848
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -469,6 +469,9 @@ MonoBehaviour:
   _speed: 20
   _height: 3
   _distance: 2
+  _collisionRadius: 0.2
+  _collisionOffset: 0.05
+  _returnSpeed: 10
   _target: {fileID: 3074653276454383765}
 --- !u!1001 &3440669564598329594
 PrefabInstance:
