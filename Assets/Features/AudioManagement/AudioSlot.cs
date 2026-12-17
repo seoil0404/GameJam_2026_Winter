@@ -17,6 +17,7 @@ internal class AudioSlot
     private Transform followTarget;
     private bool isFollowing;
     private float baseVolume;
+    private AudioSourceGain sourceGain;
     private float fade = 1f;
     private float fadeTarget = 1f;
     private float fadeSpeed;
@@ -49,7 +50,16 @@ internal class AudioSlot
         pausedByHandle = false;
         pausedBySystem = false;
 
-        baseVolume = data.RandomVolume();
+        float volume = data.RandomVolume();
+        baseVolume = Mathf.Min(volume, 1f);
+        if (volume > 1f)
+        {
+            if (sourceGain == null)
+                sourceGain = Source.gameObject.AddComponent<AudioSourceGain>();
+
+            sourceGain.SetGain(volume);
+            sourceGain.enabled = true;
+        }
         fade = fadeIn > 0f ? 0f : 1f;
         fadeTarget = 1f;
         fadeSpeed = fadeIn > 0f ? 1f / fadeIn : 0f;
@@ -152,6 +162,9 @@ internal class AudioSlot
             Source.Stop();
             Source.clip = null;
         }
+
+        if (sourceGain != null)
+            sourceGain.enabled = false;
 
         Data = null;
         followTarget = null;

@@ -4,11 +4,13 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewSound", menuName = "Audio/Sound Data")]
 public class SoundData : ScriptableObject
 {
+    private const float MaxVolume = 2f;
+
     [SerializeField] private AudioClip[] clips = new AudioClip[0];
     [SerializeField] private SoundCategory category = SoundCategory.Sfx;
 
     [Header("Volume & Pitch")]
-    [SerializeField, Range(0f, 1f)] private float volume = 1f;
+    [SerializeField, Range(0f, MaxVolume)] private float volume = 1f;
     [SerializeField, Range(0f, 0.5f)] private float volumeVariance;
     [SerializeField, Range(0.1f, 3f)] private float pitch = 1f;
     [SerializeField, Range(0f, 0.5f)] private float pitchVariance;
@@ -54,7 +56,7 @@ public class SoundData : ScriptableObject
     }
 
     public float RandomVolume() =>
-        Mathf.Clamp01(volume + Random.Range(-volumeVariance, volumeVariance));
+        Mathf.Clamp(volume + Random.Range(-volumeVariance, volumeVariance), 0f, MaxVolume);
 
     public float RandomPitch() =>
         Mathf.Max(0.01f, pitch + Random.Range(-pitchVariance, pitchVariance));
