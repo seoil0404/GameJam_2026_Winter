@@ -352,6 +352,7 @@ MonoBehaviour:
   animator: {fileID: 8140467974420900950}
   elevatorType: 0
   nextScene: 0
+  guardColliders: []
 --- !u!1001 &7474845987336719993
 PrefabInstance:
   m_ObjectHideFlags: 0

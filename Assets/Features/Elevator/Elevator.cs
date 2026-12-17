@@ -36,11 +36,6 @@ public class Elevator : MonoBehaviour
     {
         AudioManager.PlaySfxAt(SoundId.OpenElevator, transform.position);
 
-        foreach (var collider in guardColliders)
-        {
-            collider.enabled = true;
-        }
-
         animator.SetTrigger("Close");
     }
 
@@ -54,6 +49,11 @@ public class Elevator : MonoBehaviour
 
     private IEnumerator ObservedDelay()
     {
+        foreach (var collider in guardColliders)
+        {
+            collider.enabled = true;
+        }
+
         yield return new WaitForSeconds(2f);
 
         Close();
