@@ -59,6 +59,10 @@ namespace Entity {
 			}
 			_stateMatch[State.Patrol] as Patrol
 		}*/
+
+		public static void Init() {
+			_onDeath = null;
+		}
 		
 		public void ChangeState(State pState) {
 			if (_lockStateChange) return;
