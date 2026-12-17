@@ -33,6 +33,8 @@ namespace Entity {
 		[SerializeField] private List<Point> _points;
 		[SerializeField] private bool _hasReaction;
 		[SerializeField] private DyingEffect _dyingEffect;
+		[SerializeField] private DebutShower _debutShower;
+		[SerializeField] private Find _findEffect;
 		private float _debutStamp; 
 		private float _prevDebut; 
 		private Vector3 _prevPos; 
@@ -141,6 +143,10 @@ namespace Entity {
 			if (_isSused) return;
 			_isSused = true;
 
+			_debutShower.gameObject.SetActive(false);
+			_findEffect.gameObject.SetActive(true);
+			_findEffect.Animation();
+			
 			Agent.enabled = false;
 			GetComponent<Rigidbody>().isKinematic = true;
 
