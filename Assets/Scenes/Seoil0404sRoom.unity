@@ -718,7 +718,7 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 1000
-  field of view: 70
+  field of view: 70.06927
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1750,6 +1750,14 @@ PrefabInstance:
     - target: {fileID: 2370568734329845269, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: m_Name
       value: Player.Root
+      objectReference: {fileID: 0}
+    - target: {fileID: 3285699134536944854, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3654846594436250911, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
+      propertyPath: Lens.FieldOfView
+      value: 70.06927
       objectReference: {fileID: 0}
     - target: {fileID: 4076804191259570173, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: m_Enabled

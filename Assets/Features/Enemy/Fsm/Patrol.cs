@@ -5,14 +5,12 @@ using UnityEngine.AI;
 namespace Entity.Fsm {
 	public class Patrol: IState {
 		private const float _trashHold = 0.2f;
-		private const float _speed = 1.5f;  
 		private bool _increase = true;
 		private int _idx = -1;
 		private Vector3? _lastPos;
 
 		//==================================================|| Methods	
 		public void Init(EnemyBase pTarget) {
-			pTarget.Agent.SetDestination(pTarget.Points[0].transform.position);
 		}
 		
 		public void Update(EnemyBase pTarget) {
@@ -44,7 +42,7 @@ namespace Entity.Fsm {
 		
 		public void Enter(EnemyBase pTarget, State pPrev) {
 			SetNext(pTarget);
-			pTarget.Agent.speed = _speed;
+			pTarget.Agent.speed = pTarget.DefaultSpeed;
 		}
 
 		public void Exit(EnemyBase pTarget, State pNext) {
