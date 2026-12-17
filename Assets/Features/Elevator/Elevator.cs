@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum ElevatorType
@@ -12,6 +13,7 @@ public class Elevator : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private ElevatorType elevatorType;
     [SerializeField] private SceneType nextScene;
+    [SerializeField] private List<MeshCollider> guardColliders = new List<MeshCollider>();
 
     private void Start()
     {
@@ -33,6 +35,12 @@ public class Elevator : MonoBehaviour
     public void Close()
     {
         AudioManager.PlaySfxAt(SoundId.OpenElevator, transform.position);
+
+        foreach (var collider in guardColliders)
+        {
+            collider.enabled = true;
+        }
+
         animator.SetTrigger("Close");
     }
 
