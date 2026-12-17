@@ -14,6 +14,7 @@ public class DyingEffect : MonoBehaviour {
 	private void Awake() {
 		_particles = GetComponentsInChildren<ParticleSystem>().ToArray();
 		_effects = GetComponentsInChildren<VisualEffect>().ToArray();
+		AudioManager.PlaySfxAt(SoundId.DyingSound, transform.position);
 	}
 
 	private void Update() {

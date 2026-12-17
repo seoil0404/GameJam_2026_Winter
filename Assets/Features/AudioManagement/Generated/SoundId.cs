@@ -8,6 +8,7 @@ public enum SoundId
 	dd_1 = 1509431869,
 	dd_2 = 1459099012,
 	dd_3 = 1475876631,
+	DyingSound = 1133681401,
 	Landing = 1811853052,
 	LaserSoundData = 97127067,
 	OpenElevator = 798100427,
