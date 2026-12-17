@@ -128,7 +128,7 @@ namespace Entity {
 		}
 
 		private void KillPlayer() {
-			
+			InGameManager.Instance.OnDetected();
 		}
 		
 		private void DebutRegister(Vector3 pPos) {

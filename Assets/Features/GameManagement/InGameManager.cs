@@ -1,5 +1,6 @@
 ﻿using Extension;
 using Features.UI;
+using System.Collections;
 using UnityEngine;
 
 public class InGameManager : MonoSingleton<InGameManager> {
@@ -11,9 +12,11 @@ public class InGameManager : MonoSingleton<InGameManager> {
 	}
 
 	public void OnDetected() {
+		StartCoroutine(Detect());
+	}
 
-		
-
+	private IEnumerator Detect() {
+		yield return null;
 	}
 
 	private void Start() {
