@@ -21,7 +21,7 @@ public class InGameManager : MonoSingleton<InGameManager> {
 	private void Update() {
 		if (Player.IsDead) {
 			if (Input.GetKeyDown(KeyCode.Mouse0)) {
-				SceneController.LoadScene()
+				SceneController.LoadScene(SceneController.CurrentScene);
 			}
 		}
 	}
