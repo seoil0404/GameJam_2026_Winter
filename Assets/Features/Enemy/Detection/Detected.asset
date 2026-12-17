@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Detected
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 8964796393cfc8c4dadec7978732a598, type: 3}
+  - {fileID: 8300000, guid: a302f8a12e7fd0448bce248b6d519e4a, type: 3}
   category: 1
   volume: 0.476
   volumeVariance: 0
