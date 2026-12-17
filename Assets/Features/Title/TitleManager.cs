@@ -5,6 +5,7 @@ using UnityEngine;
 public class TitleManager : MonoBehaviour
 {
     [SerializeField] private Animator cameraAnimator;
+    [SerializeField] private SceneType _startScene;
     [SerializeField] private SerifPlayerPref _prefInitializer;
     
     private bool isStarted = false;
@@ -24,6 +25,6 @@ public class TitleManager : MonoBehaviour
     private IEnumerator GameStart()
     {
         yield return new WaitForSeconds(4f);
-        SceneController.LoadScene(SceneType.Stage_Cliff);
+        SceneController.LoadScene(_startScene);
     }
 }

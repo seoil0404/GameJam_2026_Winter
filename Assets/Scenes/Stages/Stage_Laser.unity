@@ -1036,7 +1036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: nextScene
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: elevatorType

@@ -87,7 +87,9 @@ namespace Entity {
 			var mag = diff.ToVector2WithoutY().magnitude;
 			if (mag > Setting.ViewRange) return 0;
 			
-			var angle = Math.Abs(Vector2.SignedAngle(view.ToVector2WithoutY(), diff.ToVector2WithoutY())) / Setting.ViewAngle;
+			var angle = Math.Abs(
+					Vector2.SignedAngle(view.ToVector2WithoutY(), diff.ToVector2WithoutY())
+				) / Setting.ViewAngle;
 			
 			if (angle > 1.5f) return 0;
 			if (!Physics.Raycast(transform.position, diff, out var hit))

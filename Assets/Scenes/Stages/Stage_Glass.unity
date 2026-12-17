@@ -1627,7 +1627,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: nextScene
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: elevatorType
@@ -1798,7 +1798,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.GameManagement.StageObserver
   _message: {fileID: 11400000, guid: 82d5a767c52b1ad469074180f5b526ee, type: 2}
-  _stage: 3
 --- !u!65 &1040893907
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3257,7 +3256,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.GameManagement.StageObserver
   _message: {fileID: 11400000, guid: 0d203e99802c67742a0934c6aecbc54c, type: 2}
-  _stage: 3
 --- !u!65 &1765506940
 BoxCollider:
   m_ObjectHideFlags: 0
