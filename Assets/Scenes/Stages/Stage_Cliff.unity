@@ -335,7 +335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1731558947137190830, guid: c6eca9e748702e64992f47bb8b77200e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.12
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 1731558947137190830, guid: c6eca9e748702e64992f47bb8b77200e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -395,8 +395,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovingObject
   waypoints:
-  - {x: -16.49, y: 1.12, z: 16.5}
-  - {x: -16.49, y: 1.12, z: -32.12136}
+  - {x: -16.49, y: 0.9, z: 16.5}
+  - {x: -16.49, y: 0.9, z: -32.12136}
   speed: 10
 --- !u!1001 &793602927
 PrefabInstance:
@@ -1274,7 +1274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: nextScene
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: elevatorType

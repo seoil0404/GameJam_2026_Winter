@@ -9,11 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleScene.unity
     guid: 10b02c46c5fc64744bf19c40349f35bf
   - enabled: 1
-    path: Assets/Scenes/Stages/Stage_Laser.unity
-    guid: ea65cfe443e4c0f40a77bd52d4634cf9
-  - enabled: 1
     path: Assets/Scenes/Stages/Stage_Cliff.unity
     guid: 941d40275216d9d4a86e50cc8c71fcd3
+  - enabled: 1
+    path: Assets/Scenes/Stages/Stage_Laser.unity
+    guid: ea65cfe443e4c0f40a77bd52d4634cf9
   - enabled: 1
     path: Assets/Scenes/Stages/Stage_Mirror.unity
     guid: ca391df1afc9b3d409a79ef4fb4c9896
