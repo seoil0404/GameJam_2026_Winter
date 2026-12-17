@@ -716,8 +716,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4852964191564648463, guid: 46880bec6993db647955748de1f349c6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8685490565065805777}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3452899432760819737, guid: 46880bec6993db647955748de1f349c6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1643062387067009636}
   m_SourcePrefab: {fileID: 100100000, guid: 46880bec6993db647955748de1f349c6, type: 3}
+--- !u!1 &4426156806141715541 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3452899432760819737, guid: 46880bec6993db647955748de1f349c6, type: 3}
+  m_PrefabInstance: {fileID: 1335308044339930188}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1643062387067009636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4426156806141715541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397231a6eafa4546829972fc5577ba10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Features.EntitySystem.Audio.AnimationAudioPlayer
 --- !u!4 &5899371017519543363 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4852964191564648463, guid: 46880bec6993db647955748de1f349c6, type: 3}
