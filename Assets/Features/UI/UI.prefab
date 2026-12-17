@@ -94,7 +94,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.UI.Serif
   _text: {fileID: 8306683456339006627}
-  _prefix: '<color=#eb98b0>Jessica: </color>'
+  _prefix: <color=#eb98b0>Jessica</color>\n
 --- !u!1 &2270920288213569174
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,6 +386,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Features.UI.UIManager
   <Interaction>k__BackingField: {fileID: 6129249950441890735}
   <Serif>k__BackingField: {fileID: 7300983543416032608}
+  <ClickToRestart>k__BackingField: {fileID: 0}
 --- !u!1 &8145640696015323803
 GameObject:
   m_ObjectHideFlags: 0

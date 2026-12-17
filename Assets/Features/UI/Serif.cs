@@ -5,13 +5,13 @@ using UnityEngine.UI;
 namespace Features.UI {
 	public class Serif: MonoBehaviour {
 		[SerializeField] private Text _text;
-		[SerializeField] private string _prefix = "<color=#eb98b0>Jessica: </color>";
+		[SerializeField] private string _prefix = "<color=#eb98b0>Jessica</color>\\n";
 		private bool _isPlaying;
 
 		public void Set(SerifData pData) {
 			if (_isPlaying) return;
 			
-			_text.text = _prefix + pData.Context
+			_text.text = (_prefix + pData.Context)
 				.Replace("\\n", "\n");
 			
 			_isPlaying = true;
