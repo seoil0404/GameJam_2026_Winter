@@ -76,6 +76,7 @@ public class Player : DyableBase {
 	}
 
 	public bool IsDead { get; private set; } = false;
+	public bool IsSused { get; private set; } = false;
 
 	public Vector3 PhysicalVelocity { get; private set; }
 	public EntityAnimatorController AnimatorController => _animatorController;
@@ -306,8 +307,15 @@ public class Player : DyableBase {
 	private void DyingSerif() =>
 		UIManager.Instance.Serif.Set(_dyingSerif[Random.Range(0, _dyingSerif.Length)]);
 	
-	public void KillBySus() {
-	
+	public bool KillBySus() {
+
+		if (IsDead || IsSused) return false;
+		IsSused = true;
+
+		AudioManager.PlaySfx(SoundId.Detected);
+
+		return true;
+
 	}
 
 	public override void Kill() {

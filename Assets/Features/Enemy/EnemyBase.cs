@@ -130,7 +130,19 @@ namespace Entity {
 		}
 
 		private void KillPlayer() {
+
+			Agent.enabled = false;
+			GetComponent<Rigidbody>().isKinematic = true;
+			
+			var player = InGameManager.Instance.Player;
+			var direction = (player.transform.position - transform.position).ToVector2WithoutY().normalized;
+			transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+
+			Animator.Surprise();
+				
+
 			InGameManager.Instance.OnDetected();
+
 		}
 		
 		private void DebutRegister(Vector3 pPos) {
