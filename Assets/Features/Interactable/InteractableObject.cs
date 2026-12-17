@@ -13,53 +13,19 @@ namespace Features.Interactable {
 
 		[field: SerializeField] public KeyCode KeyCode = KeyCode.Mouse0;
 		[field: SerializeField] public UnityEvent Command;
+		
+		public static IReadOnlyCollection<InteractableObject> Instances => _instances;
+
+		private static readonly HashSet<InteractableObject> _instances = new();
+
+		[field: SerializeField]
+		public bool IsOutlined { get; set; }
+
+		public Renderer[] Renderers { get; private set; }
 
 		private readonly Dictionary<Mesh, Mesh> _outlineMeshes = new();
 
 		public bool IsRotating { get; private set; }
-
-		private void Awake() {
-			BakeOutlineNormals();
-		}
-
-		private void BakeOutlineNormals() {
-
-			foreach (var filter in GetComponentsInChildren<MeshFilter>(true)) {
-
-				var source = filter.sharedMesh;
-
-				if (source == null || !source.isReadable) continue;
-
-				if (!_outlineMeshes.TryGetValue(source, out var mesh)) {
-
-					mesh = Instantiate(source);
-
-					var vertices = mesh.vertices;
-					var normals = mesh.normals;
-
-					var normalSums = new Dictionary<Vector3, Vector3>();
-					var smoothNormals = new List<Vector3>(vertices.Length);
-
-					for (int i = 0; i < vertices.Length; i++) {
-						normalSums.TryGetValue(vertices[i], out var sum);
-						normalSums[vertices[i]] = sum + normals[i];
-					}
-
-					for (int i = 0; i < vertices.Length; i++) {
-						smoothNormals.Add(normalSums[vertices[i]].normalized);
-					}
-
-					mesh.SetUVs(2, smoothNormals);
-
-					_outlineMeshes.Add(source, mesh);
-
-				}
-
-				filter.sharedMesh = mesh;
-
-			}
-
-		}
 
 		public void Rotate() {
 			if (IsRotating) return;
@@ -98,7 +64,13 @@ namespace Features.Interactable {
 
 		}
 
+		private void OnEnable() {
+			Renderers = GetComponentsInChildren<Renderer>(true);
+			_instances.Add(this);
+		}
+
 		private void OnDisable() {
+			_instances.Remove(this);
 			StopAllCoroutines();
 			IsRotating = false;
 		}

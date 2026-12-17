@@ -319,6 +319,8 @@ public class Player : DyableBase {
 		_cameraHolder.SetCamera(false);
 		_tpCameraHolder.SetCamera(true);
 
+		InGameManager.Instance.GameOver();
+
 		StartCoroutine(CameraShake());
 		IEnumerator CameraShake() {
 
