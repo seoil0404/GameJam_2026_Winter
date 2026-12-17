@@ -1,16 +1,26 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Features.UI {
 	public class Serif: MonoBehaviour {
 		[SerializeField] private Text _text;
+		[SerializeField] private string _prefix = "<color=#eb98b0>Jessica: </color>";
+		private bool _isPlaying;
 
-		public void Set(string pPerson, Color pColor, string pContext) {
+		public void Set(SerifData pData) {
+			if (_isPlaying) return;
 			
-			var c = ((int)(pColor.r * 255)).ToString("x02");
-			c += ((int)(pColor.g * 255)).ToString("x02");
-			c += ((int)(pColor.b * 255)).ToString("x02");
-			_text.text = $"<color={c}>{pPerson}</color>: {pContext}";
+			_text.text = _prefix + pData.Context;
+			_isPlaying = true;
+			StartCoroutine(Wait(pData.Duration));
+			AudioManager.PlaySfx(pData.Clip);
+		}
+
+		private IEnumerator Wait(float pDuration) {
+			yield return new WaitForSeconds(pDuration);
+			_text.text = "";
+			_isPlaying = false;
 		}
 	}
 }

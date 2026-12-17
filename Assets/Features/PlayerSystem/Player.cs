@@ -1,4 +1,5 @@
 using Features.Dying;
+using Features.UI;
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -39,6 +40,9 @@ public class Player : DyableBase {
 	[SerializeField]
 	private DyingEffect _dyingEffect;
 
+	[SerializeField] 
+	private SerifData[] _dyingSerif;
+	
 	[SerializeField]
 	private float _cameraShakeDuration;
 
@@ -299,10 +303,16 @@ public class Player : DyableBase {
 		_yaw = Mathf.Repeat(_yaw, 360f);
 	}
 
+	private void DyingSerif() =>
+		UIManager.Instance.Serif.Set(_dyingSerif[Random.Range(0, _dyingSerif.Length)]);
+	
 	public override void Kill() {
 
 		if (IsDead) return;
 		IsDead = true;
+		
+		DyingSerif();	
+		
 		Instantiate(_dyingEffect, transform.position, Quaternion.identity);
 		GetComponent<PlayerRagdoll>().SetRagdoll(true);
 

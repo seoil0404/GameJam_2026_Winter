@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91c8fa2061e44ef68d5fee479c1b4193, type: 3}
+  m_Name: d 2
+  m_EditorClassIdentifier: Assembly-CSharp::Features.UI.SerifData
+  <Context>k__BackingField: "\uC5B4\uBA38, \uCC38 \uBE60\uB974\uAE30\uB3C4 \uD558\uC2DC\uB124\uC694. '\uB2E4\uC74C\uC5D4 \uD589\uC6B4\uC744 \uBE4C\uC5B4\uC694'\uB77C\uACE0 \uD558\uACE0 \uC2F6\uC9C0\uB9CC, \uC9C0\uAE08\uC740 \uC6B4\uBCF4\uB2E4 \uBC18\uC0AC\uC2E0\uACBD\uC774 \uB354 \uD544\uC694\uD574 \uBCF4\uC5EC\uC694."
+  <Clip>k__BackingField: 1459099012
+  <Duration>k__BackingField: 8
