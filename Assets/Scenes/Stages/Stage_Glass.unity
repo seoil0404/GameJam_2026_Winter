@@ -3384,6 +3384,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
+      propertyPath: nextScene
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: elevatorType
       value: 1
       objectReference: {fileID: 0}

@@ -59,6 +59,10 @@ namespace Entity {
 			}
 			_stateMatch[State.Patrol] as Patrol
 		}*/
+
+		public static void Init() {
+			_onDeath = null;
+		}
 		
 		public void ChangeState(State pState) {
 			if (_lockStateChange) return;
@@ -151,7 +155,7 @@ namespace Entity {
 			ChangeState(State.Reaction);
 		}
 
-		public void Death() {
+		private void Death() {
 			_onDeath -= DeathMessage;
 			_onDeath?.Invoke(transform.position);
 			Destroy(gameObject);
