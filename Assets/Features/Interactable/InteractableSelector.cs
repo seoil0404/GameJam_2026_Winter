@@ -5,7 +5,13 @@ using UnityEngine;
 namespace Features.Interactable {
 	public class InteractableSelector: MonoBehaviour {
 		[SerializeField] private float _interactableRange = 10;
+		[SerializeField] private SerifData _interactTutorial;
 		private InteractableObject _object;
+
+		private void Awake() {
+			PlayerPrefs.SetInt("InteractTutorial", 0);
+		}
+		
 		private void Update() {
 			if (InGameManager.Instance.Player.IsDead) {
 				UIManager.Instance.Interaction.Show(false);
@@ -29,7 +35,12 @@ namespace Features.Interactable {
 			}
 
 			_object = Find(hit.transform);
-			
+			Debug.Log(_object);
+			if (_object != null && PlayerPrefs.GetInt("InteractTutorial") ==  0) {
+				Debug.Log("sdff");
+				PlayerPrefs.SetInt("InteractTutorial", 1);
+				UIManager.Instance.Serif.Request(_interactTutorial);
+			}
 		}
 
 		private InteractableObject Find(Transform pObject) {

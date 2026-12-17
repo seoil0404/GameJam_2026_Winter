@@ -505,7 +505,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   _hasReaction: 0
-  _dyingEffect: {fileID: 0}
+  _dyingEffect: {fileID: 5457919288052384340, guid: 2d49ac4dcdac52a4fad45362b9a5cc09, type: 3}
 --- !u!1 &2270062046247104411
 GameObject:
   m_ObjectHideFlags: 0
