@@ -3,8 +3,8 @@ using System;
 [Serializable]
 public enum SceneType {
 	TitleScene,
-	Stage_Laser,
 	Stage_Cliff,
+	Stage_Laser,
 	Stage_Mirror,
 	Stage_Glass,
 	Stage_Rotation,
