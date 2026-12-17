@@ -30,14 +30,17 @@ namespace Features.Interactable {
 		private void SelectUpdate() {
 			var dir = transform.rotation * Vector3.forward;
 			if (!Physics.Raycast(transform.position, dir, out var hit, _interactableRange, ~LayerMask.NameToLayer("Player"))) {
+				if(_object != null)
+					_object.IsOutlined = false;
 				_object = null;
 				return;
 			}
 
 			_object = Find(hit.transform);
-			Debug.Log(_object);
+			if(_object != null)
+				_object.IsOutlined = true;
+			
 			if (_object != null && PlayerPrefs.GetInt("InteractTutorial") ==  0) {
-				Debug.Log("sdff");
 				PlayerPrefs.SetInt("InteractTutorial", 1);
 				UIManager.Instance.Serif.Request(_interactTutorial);
 			}
