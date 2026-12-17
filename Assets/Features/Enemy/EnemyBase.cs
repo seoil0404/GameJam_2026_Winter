@@ -139,7 +139,7 @@ namespace Entity {
 			ChangeState(State.Reaction);
 		}
 
-		public void Death() {
+		private void Death() {
 			_onDeath -= DeathMessage;
 			_onDeath?.Invoke(transform.position);
 			Destroy(gameObject);
