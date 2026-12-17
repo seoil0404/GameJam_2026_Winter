@@ -15,6 +15,8 @@ public class SceneController : MonoBehaviour
 
     private static SceneController instance { get; set; }
 
+    public static SceneType CurrentScene => System.Enum.Parse<SceneType>(SceneManager.GetActiveScene().name);
+
     [SerializeField] private FadeView fadeViewPrefab;
 
     private void Awake()
