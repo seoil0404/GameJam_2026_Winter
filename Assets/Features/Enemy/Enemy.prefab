@@ -496,9 +496,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a9e72b9130369b4c841d7e0b52a6330, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity.EnemyBase
+  <State>k__BackingField: 0
   <Setting>k__BackingField: {fileID: 11400000, guid: adaf50d6eaec9d649a37a216f3855079, type: 2}
   <Head>k__BackingField: {fileID: 357116374499349798}
   <CycleMove>k__BackingField: 0
+  _lockStateChange: 0
   _points:
   - {fileID: 0}
   - {fileID: 0}
@@ -737,6 +739,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7594919616508028115}
   - component: {fileID: 4128422465941298916}
+  - component: {fileID: 2651632823935539912}
   m_Layer: 0
   m_Name: Player.Model
   m_TagString: Untagged
@@ -784,6 +787,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2651632823935539912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3452899432760819737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397231a6eafa4546829972fc5577ba10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Features.EntitySystem.Audio.AnimationAudioPlayer
 --- !u!1 &3475211644129057493
 GameObject:
   m_ObjectHideFlags: 0
