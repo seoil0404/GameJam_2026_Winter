@@ -1,4 +1,6 @@
 using Features.Dying;
+using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -36,6 +38,12 @@ public class Player : DyableBase {
 
 	[SerializeField]
 	private DyingEffect _dyingEffect;
+
+	[SerializeField]
+	private float _cameraShakeDuration;
+
+	[SerializeField]
+	private float _cameraShakeForce;
 
 	private readonly RaycastHit[] _groundHits = new RaycastHit[16];
 
@@ -292,6 +300,7 @@ public class Player : DyableBase {
 	}
 
 	public override void Kill() {
+
 		if (IsDead) return;
 		IsDead = true;
 		Instantiate(_dyingEffect, transform.position, Quaternion.identity);
@@ -299,6 +308,32 @@ public class Player : DyableBase {
 
 		_cameraHolder.SetCamera(false);
 		_tpCameraHolder.SetCamera(true);
+
+		StartCoroutine(CameraShake());
+		IEnumerator CameraShake() {
+
+			var effects = GetComponentsInChildren<CinemachineBasicMultiChannelPerlin>();
+
+			float duration = _cameraShakeDuration;
+
+			while (duration > 0f) {
+
+				float factor = duration / _cameraShakeDuration;
+
+				foreach (var effect in effects) {
+					effect.AmplitudeGain = _cameraShakeForce * factor;
+				}
+
+				duration -= Time.deltaTime;
+				yield return null;
+
+			}
+
+			foreach (var effect in effects) {
+				effect.AmplitudeGain = 0f;
+			}
+
+}
 
 	}
 
