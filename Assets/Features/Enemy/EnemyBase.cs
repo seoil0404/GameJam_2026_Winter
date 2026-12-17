@@ -250,6 +250,7 @@ namespace Entity {
 		}
 #endif
 		public override void Kill() {
+			Death();
 			Instantiate(_dyingEffect, transform.position, Quaternion.identity);
 			Destroy(gameObject);
 		}
