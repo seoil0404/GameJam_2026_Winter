@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class AimController : MonoBehaviour
@@ -17,5 +18,10 @@ public class AimController : MonoBehaviour
     public void Active()
     {
         animator.Play("Base Layer." + nameof(Active), 0, 0f);
+    }
+
+    private void Update() {
+        if(Input.GetKeyDown(KeyCode.Mouse0))
+            Active();
     }
 }
