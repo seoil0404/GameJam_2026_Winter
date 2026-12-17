@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DyingSound
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: b9a0cb573d05919438973ccab48373be, type: 3}
+  - {fileID: 8300000, guid: bc6cc9df872093b4f964c08bb82fb673, type: 3}
   category: 1
   volume: 10
   volumeVariance: 0

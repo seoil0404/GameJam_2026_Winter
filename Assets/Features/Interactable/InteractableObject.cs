@@ -29,6 +29,7 @@ namespace Features.Interactable {
 
 		public void Rotate() {
 			if (IsRotating) return;
+			AudioManager.PlaySfxAt(SoundId.MirrorMove, transform.position);
 			StartCoroutine(RotateRoutine());
 		}
 

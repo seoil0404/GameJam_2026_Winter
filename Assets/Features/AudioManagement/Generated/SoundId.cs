@@ -11,6 +11,7 @@ public enum SoundId
 	DyingSound = 1133681401,
 	Landing = 1811853052,
 	LaserSoundData = 97127067,
+	MirrorMove = 918169823,
 	OpenElevator = 798100427,
 	Run = 223864426,
 	sd_1 = 1018049906,
