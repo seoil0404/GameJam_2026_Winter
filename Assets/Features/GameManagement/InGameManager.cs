@@ -8,7 +8,7 @@ public class InGameManager : MonoSingleton<InGameManager> {
 
 	public void GameOver() {
 	
-		UIManager.Instance.ClickToRestart.enabled = true;
+		UIManager.Instance.ClickToRestart.gameObject.SetActive(true);
 
 	}
 
