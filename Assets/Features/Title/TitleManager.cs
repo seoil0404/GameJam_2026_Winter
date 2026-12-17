@@ -1,10 +1,12 @@
 using System.Collections;
+using Features.GameManagement;
 using UnityEngine;
 
 public class TitleManager : MonoBehaviour
 {
     [SerializeField] private Animator cameraAnimator;
-
+    [SerializeField] private SerifPlayerPref _prefInitializer;
+    
     private bool isStarted = false;
 
     void Update()
@@ -13,6 +15,8 @@ public class TitleManager : MonoBehaviour
         {
             isStarted = true;
             cameraAnimator.SetTrigger("Start");
+            _prefInitializer.Init();
+            
             StartCoroutine(GameStart());
         }
     }

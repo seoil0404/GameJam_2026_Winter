@@ -55,7 +55,6 @@ namespace Features.Laser {
 					return;
 				}
 				if (wall.layer == enemy) {
-					Debug.Log("sdf");
 					FindDyable(wall.transform).Kill();
 					return;
 				}
