@@ -242,17 +242,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.6329999, y: 2.397, z: 0}
   m_Center: {x: 0, y: 1.311, z: -0.096999995}
---- !u!114 &429222681 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8306683456339006627, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
-  m_PrefabInstance: {fileID: 1054231686}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &616888313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1038,17 +1027,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4728699148129224081, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: -80
-      objectReference: {fileID: 0}
-    - target: {fileID: 4728699148129224081, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4728699148129224081, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 40
+    - target: {fileID: 632769921827150876, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
+      propertyPath: m_Text
+      value: '
+
+'
       objectReference: {fileID: 0}
     - target: {fileID: 6925416250777210814, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
       propertyPath: m_Name
@@ -1134,17 +1117,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7300983543416032608, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
-      propertyPath: _text
-      value: 
-      objectReference: {fileID: 429222681}
-    - target: {fileID: 7300983543416032608, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
-      propertyPath: _prefix
-      value: <b><color=#eb98b0>Jessica</color></b>\n
-      objectReference: {fileID: 0}
     - target: {fileID: 8306683456339006627, guid: 5abef3e70e8a2da42b85be7288248491, type: 3}
-      propertyPath: m_FontData.m_Alignment
-      value: 7
+      propertyPath: m_Text
+      value: '
+
+'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
