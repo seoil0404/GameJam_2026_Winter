@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
-  LookAtOffset: {x: 0, y: 0.87, z: 0}
+  LookAtOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &2370568734329845269
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,6 +237,7 @@ MonoBehaviour:
   _exceptedColliders:
   - {fileID: 3629975881977768139}
   - {fileID: 8882353640166670993}
+  - {fileID: 4107904345239131692}
 --- !u!1 &4335576357652418368
 GameObject:
   m_ObjectHideFlags: 0
@@ -816,6 +817,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -203856693384778745, guid: 1d4c91383d57c3a48b18d47224c58567, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8766516217541708981}
+    - targetCorrespondingSourceObject: {fileID: -3542885339558904099, guid: 1d4c91383d57c3a48b18d47224c58567, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4107904345239131692}
     - targetCorrespondingSourceObject: {fileID: 8817898888258712963, guid: 1d4c91383d57c3a48b18d47224c58567, type: 3}
       insertIndex: -1
       addedObject: {fileID: 987998245331552679}
@@ -1762,6 +1766,34 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!1 &7019583706965171751 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3542885339558904099, guid: 1d4c91383d57c3a48b18d47224c58567, type: 3}
+  m_PrefabInstance: {fileID: 3440669564598329594}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &4107904345239131692
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7019583706965171751}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.13
+  m_Height: 0.41
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7809405291624254898 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4332706925441422008, guid: 1d4c91383d57c3a48b18d47224c58567, type: 3}

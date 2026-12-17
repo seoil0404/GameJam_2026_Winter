@@ -1,0 +1,7 @@
+Kyeoms FX – HDRP port (Unity 6 / HDRP 17.x target)
+
+Installation: Extract into the existing Assets/Kyeoms_FX folder, replacing the original files. Do not import alongside the originals because asset GUIDs are identical. Ensure HDRP is the active render pipeline, Shader Graph and Timeline are installed. After importing, run Tools > Kyeoms FX > Validate HDRP Materials.
+
+Changes: Both original Shader Graphs use HDRP Unlit only. Original particle graph nodes, edges, properties, UV streams, scene-depth soft particle logic and all 105 prefabs are preserved. Three particle materials use transparent alpha/additive rendering with depth write off. Existing scene material is opaque. Camera and light URP components were replaced with HDRP components, Bloom script converted and intensity reduced from 2 to 1 (HDRP range). Missing source skybox removed. Original textures, meshes, Timeline and all original .meta GUIDs are preserved. HDRP may require adjusting exposure, bloom and light intensity for matching visuals.
+
+Limitations: Not imported or compiled in Unity here. The demo scene still depends on Timeline and the original external lighting data (not included in the source archive). Soft-particle depth requires HDRP opaque depth and the original particle vertex streams. Inspect Shader Graph compile errors and test the demo scene, alpha and additive particles against an opaque surface. HDRP exposure and fog differ from URP; visual parity is not guaranteed.
