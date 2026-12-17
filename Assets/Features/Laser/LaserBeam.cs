@@ -43,8 +43,10 @@ public class LaserBeam : MonoBehaviour {
 		
 	}
 
+	private void OnDestroy() => OnDisable();
 	private void OnDisable() {
 		foreach (var obj in _edgeEffects) {
+			print(obj);
 			Destroy(obj);
 		}
 	}

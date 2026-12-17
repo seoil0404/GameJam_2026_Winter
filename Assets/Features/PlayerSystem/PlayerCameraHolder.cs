@@ -74,6 +74,10 @@ public class PlayerCameraHolder : MonoBehaviour {
 			+ transform.parent.rotation * _positionOffset;
 	}
 
+	private void OnDisable() {
+		_camera.Lens.FieldOfView = _initialFov;
+	}
+
 	//======================================================================| Methods
 
 	private void UpdateFov() {

@@ -23,6 +23,12 @@ namespace Features.Laser {
 			UpdateLaser();
 		}
 
+		private void OnDisable() {
+			foreach (var effect in _edgeEffects) {
+				Destroy(effect);
+			}
+		}
+
 		private void UpdateLaser() {
 
 			_laser.Pos = transform.position;
