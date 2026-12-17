@@ -9,7 +9,7 @@ namespace Features.Interactable {
 		[SerializeField, Min(0f)] private float rotationDuration = 1f;
 		[SerializeField] private float rotationAngle = 90f;
 		[SerializeField] private Vector3 rotationAxis = Vector3.up;
-		[field: SerializeField] public KeyCode KeyCode = KeyCode.E;
+		[field: SerializeField] public KeyCode KeyCode = KeyCode.Mouse0;
 		[field: SerializeField] public UnityEvent Command;
 		
 		public bool IsRotating { get; private set; }
