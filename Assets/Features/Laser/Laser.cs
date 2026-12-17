@@ -46,8 +46,17 @@ namespace Features.Laser {
 					continue; 
 				}
 
-				if (wall.layer == enemy || wall.layer == player) {
+				if (wall.layer == player) {
+					if (InGameManager.Instance.Player.IsDead) {
+						result[^1] += dir * 100;
+					}
+					else
+						FindDyable(wall.transform).Kill();
+					return;
+				}
+				if (wall.layer == enemy) {
 					FindDyable(wall.transform).Kill();
+					return;
 				}
 				if (wall.layer != mirror) return;
 

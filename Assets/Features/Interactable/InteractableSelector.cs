@@ -16,9 +16,7 @@ namespace Features.Interactable {
 			UIManager.Instance.Interaction.Show(_object != null);
 
 			if (_object == null) return;
-			Debug.Log(_object.KeyCode);
 			if (Input.GetKeyDown(_object.KeyCode)) {
-				Debug.Log("D");
 				_object.Command?.Invoke();
 			}
 		}
@@ -31,6 +29,7 @@ namespace Features.Interactable {
 			}
 
 			_object = Find(hit.transform);
+			
 		}
 
 		private InteractableObject Find(Transform pObject) {

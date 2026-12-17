@@ -51,7 +51,7 @@
 - Project name: GameJam_2026_Winter
 - Unity version: Unity 6000.7.0f1
 - Active game object:
-  - Name: mixamorig:Hips
-  - Tag: Untagged
+  - Name: Main Camera
+  - Tag: MainCamera
   - Layer: Player
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
