@@ -1842,6 +1842,14 @@ PrefabInstance:
       value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 3601600553134365338, guid: 46880bec6993db647955748de1f349c6, type: 3}
+      propertyPath: Priority.Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3601600553134365338, guid: 46880bec6993db647955748de1f349c6, type: 3}
+      propertyPath: Priority.m_Value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3601600553134365338, guid: 46880bec6993db647955748de1f349c6, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 2032056800}
@@ -2186,7 +2194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2370568734329845269, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3285699134536944854, guid: 837b480b5b49f9742966c64ff063276c, type: 3}
       propertyPath: m_Enabled
