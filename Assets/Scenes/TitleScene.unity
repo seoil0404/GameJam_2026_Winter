@@ -174,6 +174,7 @@ GameObject:
   m_Component:
   - component: {fileID: 29056642}
   - component: {fileID: 29056643}
+  - component: {fileID: 29056644}
   m_Layer: 0
   m_Name: TitleManager
   m_TagString: Untagged
@@ -209,6 +210,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleManager
   cameraAnimator: {fileID: 1078171649}
+  _prefInitializer: {fileID: 29056644}
+--- !u!114 &29056644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29056641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1617aa7e0eab4ca8be857ac75059afb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Features.GameManagement.SerifPlayerPref
+  _datas:
+  - {fileID: 11400000, guid: 4a71f11da32295140b6ad3963adea27e, type: 2}
+  - {fileID: 11400000, guid: 764bde8ea078489429cfc32919c0b578, type: 2}
+  - {fileID: 11400000, guid: f246f32330a3d0846907bb21ea8def97, type: 2}
+  - {fileID: 11400000, guid: 9ea25124423b73246bfc9fe094df7062, type: 2}
+  - {fileID: 11400000, guid: 0d203e99802c67742a0934c6aecbc54c, type: 2}
+  - {fileID: 11400000, guid: 14cb8ba93ea76d94eaffb446cce6958c, type: 2}
+  - {fileID: 11400000, guid: 82d5a767c52b1ad469074180f5b526ee, type: 2}
 --- !u!1 &74990107
 GameObject:
   m_ObjectHideFlags: 0

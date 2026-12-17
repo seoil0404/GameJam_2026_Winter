@@ -8,10 +8,6 @@ namespace Features.Interactable {
 		[SerializeField] private SerifData _interactTutorial;
 		private InteractableObject _object;
 
-		private void Awake() {
-			PlayerPrefs.SetInt("InteractTutorial", 0);
-		}
-		
 		private void Update() {
 			if (InGameManager.Instance.Player.IsDead) {
 				UIManager.Instance.Interaction.Show(false);

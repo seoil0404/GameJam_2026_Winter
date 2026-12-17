@@ -1,10 +1,13 @@
 using System.Collections;
+using Features.GameManagement;
 using UnityEngine;
 
 public class TitleManager : MonoBehaviour
 {
     [SerializeField] private Animator cameraAnimator;
-
+    [SerializeField] private SceneType _startScene;
+    [SerializeField] private SerifPlayerPref _prefInitializer;
+    
     private bool isStarted = false;
 
     void Update()
@@ -13,6 +16,8 @@ public class TitleManager : MonoBehaviour
         {
             isStarted = true;
             cameraAnimator.SetTrigger("Start");
+            _prefInitializer.Init();
+            
             StartCoroutine(GameStart());
         }
     }
@@ -20,6 +25,6 @@ public class TitleManager : MonoBehaviour
     private IEnumerator GameStart()
     {
         yield return new WaitForSeconds(4f);
-        SceneController.LoadScene(SceneType.Stage_Cliff);
+        SceneController.LoadScene(_startScene);
     }
 }

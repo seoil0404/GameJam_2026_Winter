@@ -942,7 +942,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.GameManagement.StageObserver
   _message: {fileID: 11400000, guid: f246f32330a3d0846907bb21ea8def97, type: 2}
-  _stage: 0
 --- !u!65 &886141713
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1037,7 +1036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: nextScene
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6027950831738071837, guid: e25becd0cb6331e4b9340525c8ca9043, type: 3}
       propertyPath: elevatorType
@@ -1540,6 +1539,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6ef31e9793741243a924083d308ecce, type: 3}
+--- !u!1001 &1737299632
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5593768026267024558, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_Name
+      value: Barrier Glass (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 20.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.7682463
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8263360404638955525, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2e89d8c6199a0c048bc04b0d6beef997, type: 3}
 --- !u!1001 &1866052775
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2396,3 +2460,4 @@ SceneRoots:
   - {fileID: 22885836}
   - {fileID: 1979963537}
   - {fileID: 886141714}
+  - {fileID: 1737299632}
