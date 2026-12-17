@@ -139,7 +139,6 @@ namespace Entity {
 			ChangeState(State.Reaction);
 		}
 
-		[TestMethod(pRuntimeOnly: true)]
 		public void Death() {
 			_onDeath -= DeathMessage;
 			_onDeath?.Invoke(transform.position);
@@ -249,6 +248,8 @@ namespace Entity {
 			} 
 		}
 #endif
+
+		[TestMethod(pRuntimeOnly: true)]
 		public override void Kill() {
 			Instantiate(_dyingEffect, transform.position, Quaternion.identity);
 			Death();
