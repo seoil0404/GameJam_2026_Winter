@@ -6,7 +6,9 @@ using UnityEngine.UI;
 namespace Features.UI {
 	public class Serif: MonoBehaviour {
 		[SerializeField] private Text _text;
-		[SerializeField] private string _prefix = "<color=#eb98b0>Jessica</color>\\n";
+		[SerializeField] private Text _textShadow;
+		[SerializeField] private string _prefix = "<size=45><color=#eb98b0>Jessica</color></size>\n";
+		[SerializeField] private string _prefixShadow = "<size=45>Jessica</size>\n";
 		private bool _isPlaying;
 		private Queue<SerifData> _req = new();
 
@@ -19,6 +21,8 @@ namespace Features.UI {
 			
 			_text.text = (_prefix + pData.Context)
 				.Replace("\\n", "\n");
+			_textShadow.text = (_prefixShadow + pData.Context)
+				.Replace("\\n", "\n");
 			
 			_isPlaying = true;
 			StartCoroutine(Wait(pData.Duration));
@@ -28,6 +32,7 @@ namespace Features.UI {
 		private IEnumerator Wait(float pDuration) {
 			yield return new WaitForSeconds(pDuration);
 			_text.text = "";
+			_textShadow.text = "";
 			_isPlaying = false;
 		}
 
