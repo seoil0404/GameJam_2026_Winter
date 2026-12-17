@@ -25,15 +25,23 @@ void PostSurface_float(
     float3 Position,
     UnityTexture2D BaseAtlas,
     UnityTexture2D NormalAtlas,
+    float3 SurfaceNormalOS,
     out float3 BaseColor,
     out float3 NormalOS,
     out float Metallic,
     out float Smoothness,
     out float Occlusion)
 {
-    float3 dpdx = ddx(Position);
-    float3 dpdy = ddy(Position);
-    float3 axis = abs(cross(dpdx, dpdy));
+    #if defined(SHADER_STAGE_RAY_TRACING)
+        // Ray hit shaders cannot evaluate screen-space derivatives.
+        float3 dpdx = float3(0, 0, 0);
+        float3 dpdy = float3(0, 0, 0);
+        float3 axis = abs(SurfaceNormalOS);
+    #else
+        float3 dpdx = ddx(Position);
+        float3 dpdy = ddy(Position);
+        float3 axis = abs(cross(dpdx, dpdy));
+    #endif
     float2 plane;
     float2 dx;
     float2 dy;
@@ -74,8 +82,13 @@ void PostSurface_float(
 
     float4 rect = PostTiles[chart];
     float2 uv = plane * rect.xy + rect.zw;
-    float4 color = SAMPLE_TEXTURE2D_GRAD(BaseAtlas.tex, BaseAtlas.samplerstate, uv, dx * rect.xy, dy * rect.xy);
-    float3 encoded = SAMPLE_TEXTURE2D_GRAD(NormalAtlas.tex, NormalAtlas.samplerstate, uv, dx * rect.xy, dy * rect.xy).xzy;
+    #if defined(SHADER_STAGE_RAY_TRACING)
+        float4 color = SAMPLE_TEXTURE2D_LOD(BaseAtlas.tex, BaseAtlas.samplerstate, uv, 0);
+        float3 encoded = SAMPLE_TEXTURE2D_LOD(NormalAtlas.tex, NormalAtlas.samplerstate, uv, 0).xzy;
+    #else
+        float4 color = SAMPLE_TEXTURE2D_GRAD(BaseAtlas.tex, BaseAtlas.samplerstate, uv, dx * rect.xy, dy * rect.xy);
+        float3 encoded = SAMPLE_TEXTURE2D_GRAD(NormalAtlas.tex, NormalAtlas.samplerstate, uv, dx * rect.xy, dy * rect.xy).xzy;
+    #endif
     BaseColor = color.rgb;
     NormalOS = normalize(encoded * 2 - 1);
     Metallic = 0.73;

@@ -50,7 +50,12 @@ void BarrierGlass_float(
     float halfWidth = max(LineWidth, 0.0005) * 0.5;
     float2 d2 = abs(frac(coord / cell + 0.5) - 0.5) * cell;
     float d = min(d2.x, d2.y);
-    float aa = max(fwidth(coord.x), fwidth(coord.y)) * 0.75;
+    #if defined(SHADER_STAGE_RAY_TRACING)
+        // Ray hit shaders have no screen-space derivatives.
+        float aa = max(halfWidth * 0.25, 0.00001);
+    #else
+        float aa = max(fwidth(coord.x), fwidth(coord.y)) * 0.75;
+    #endif
 
     float gridLine = BarrierLine(d, halfWidth, aa);
     float borderLine = BarrierLine(edgeDist, halfWidth * 1.6, aa);
