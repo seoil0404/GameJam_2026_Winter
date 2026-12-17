@@ -1274,7 +1274,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b2330f2697611b74d828bc2ba6374816, type: 2}
+  - {fileID: 2100000, guid: 80bb645614ac8ed4bbf667de6465a111, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2123,7 +2123,6 @@ GameObject:
   - component: {fileID: 7746461789365396263}
   - component: {fileID: 8841259008321023581}
   - component: {fileID: 8246380340802263432}
-  - component: {fileID: 8728598431296122873}
   - component: {fileID: 1035105094284943875}
   - component: {fileID: 3636583316262264018}
   m_Layer: 11
@@ -2205,28 +2204,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8728598431296122873
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7268093272264436689}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &1035105094284943875
 MonoBehaviour:
   m_ObjectHideFlags: 0
