@@ -125,7 +125,7 @@ namespace Entity {
 
 			_prevDebut = delta;
 			Debut = Math.Min(1.1f, Debut + Time.deltaTime * delta);
-			if(Debut <= 1)
+			if(Debut >= 1 && !InGameManager.Instance.Player.IsDead)
 				KillPlayer();
 		}
 

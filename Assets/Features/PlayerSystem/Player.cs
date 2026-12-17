@@ -306,12 +306,16 @@ public class Player : DyableBase {
 	private void DyingSerif() =>
 		UIManager.Instance.Serif.Set(_dyingSerif[Random.Range(0, _dyingSerif.Length)]);
 	
+	public void KillBySus() {
+	
+	}
+
 	public override void Kill() {
 
 		if (IsDead) return;
-		IsDead = true;
+		IsDead = true; 
 		
-		DyingSerif();	
+		DyingSerif();
 		
 		Instantiate(_dyingEffect, transform.position, Quaternion.identity);
 		GetComponent<PlayerRagdoll>().SetRagdoll(true);
