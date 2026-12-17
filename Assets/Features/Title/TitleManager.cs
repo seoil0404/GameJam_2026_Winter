@@ -20,6 +20,6 @@ public class TitleManager : MonoBehaviour
     private IEnumerator GameStart()
     {
         yield return new WaitForSeconds(4f);
-        SceneController.LoadScene(SceneType.Stage_FakeMirror);
+        SceneController.LoadScene(SceneType.Stage_Laser);
     }
 }
