@@ -24,6 +24,7 @@ public class PlayerCameraHolder : MonoBehaviour {
 	private float _initialFov;
 	private float _pitch;
 	private Vector3 _positionOffset;
+	private CinemachineCamera _camera;
 
 	//======================================================================| Properties
 	
@@ -32,6 +33,10 @@ public class PlayerCameraHolder : MonoBehaviour {
 	public Player Owner { get; set; }
 
 	//======================================================================| Unity Methods
+
+	private void Awake() {
+		_camera = GetComponentInChildren<CinemachineCamera>();
+	}
 
 	private void Start() {
 
@@ -43,7 +48,7 @@ public class PlayerCameraHolder : MonoBehaviour {
 		Cursor.lockState = CursorLockMode.Locked;
 		Cursor.visible = false;
 
-		_initialFov = Camera.main.fieldOfView;
+		_initialFov =_camera.Lens.FieldOfView;
 
 	}
 
@@ -80,7 +85,7 @@ public class PlayerCameraHolder : MonoBehaviour {
 		);
 
 		var factor = 1f - Mathf.Exp(-_fovMultiplicationSpeed * Time.deltaTime);
-		Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, target, factor);
+		_camera.Lens.FieldOfView = Mathf.Lerp(_camera.Lens.FieldOfView, target, factor);
 
 	}
 
