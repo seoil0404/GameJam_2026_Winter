@@ -11,7 +11,9 @@ namespace Features.UI {
 		public void Set(SerifData pData) {
 			if (_isPlaying) return;
 			
-			_text.text = _prefix + pData.Context;
+			_text.text = _prefix + pData.Context
+				.Replace("\\n", "\n");
+			
 			_isPlaying = true;
 			StartCoroutine(Wait(pData.Duration));
 			AudioManager.PlaySfx(pData.Clip);
