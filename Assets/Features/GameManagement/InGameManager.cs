@@ -1,5 +1,6 @@
 ﻿using Extension;
 using Features.UI;
+using UnityEngine;
 
 public class InGameManager : MonoSingleton<InGameManager> {
 	protected override bool IsNarrowSingleton => true;
@@ -15,4 +16,13 @@ public class InGameManager : MonoSingleton<InGameManager> {
 		AudioManager.PlayBgm(SoundId.Ambient);
 		AudioManager.PlayBgm(SoundId.Bgm);
 	}
+
+	private void Update() {
+		if (Player.IsDead) {
+			if (Input.GetKeyDown(KeyCode.Mouse0)) {
+
+			}
+		}
+	}
+
 }
