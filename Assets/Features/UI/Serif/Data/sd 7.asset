@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92552b9a20d20354a89db7b57e564ed8, type: 3}
+  m_Name: sd 7
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: 52f9eec0369b17440a590e8c50779405, type: 3}
+  category: 1
+  volume: 1
+  volumeVariance: 0
+  pitch: 1
+  pitchVariance: 0
+  loop: 0
+  spatialBlend: 0
+  minDistance: 1
+  maxDistance: 30
+  rolloffMode: 0
+  cooldown: 0
+  maxInstances: 0
+  duckBgm: 0

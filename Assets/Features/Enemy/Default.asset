@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Default
   m_EditorClassIdentifier: Assembly-CSharp::Entity.EnemySetting
   <DebutReactionRange>k__BackingField: 5
-  <ViewRange>k__BackingField: 7
+  <ViewRange>k__BackingField: 12.87
   <OutRange>k__BackingField: 2.5
-  <ViewAngle>k__BackingField: 30
+  <ViewAngle>k__BackingField: 35
   <ViewHeight>k__BackingField: 2.2
   <DebutDescreaseDelay>k__BackingField: 2
   <DebutDescreaseSpeed>k__BackingField: 0.15
+  <ReactionDuration>k__BackingField: 0.15
   <ReactionHeadGraph>k__BackingField:
     serializedVersion: 2
     m_Curve:

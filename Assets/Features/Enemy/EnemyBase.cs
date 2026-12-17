@@ -24,6 +24,7 @@ namespace Entity {
 		[field: SerializeField] public EnemySetting Setting { get; private set; }
 		[field: SerializeField] public Transform Head { get; private set; }
 		[field: SerializeField] public bool CycleMove { get; private set; }
+		[field: SerializeField] public float DefaultSpeed { get; private set; } = 1.5f;
 		
 		protected IState _stateModule => _stateMatch[State];
 		
