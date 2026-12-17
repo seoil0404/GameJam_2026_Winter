@@ -15,7 +15,7 @@ MonoBehaviour:
   <DebutReactionRange>k__BackingField: 5
   <ViewRange>k__BackingField: 12.87
   <OutRange>k__BackingField: 2.5
-  <ViewAngle>k__BackingField: 35
+  <ViewAngle>k__BackingField: 55
   <ViewHeight>k__BackingField: 2.2
   <DebutDescreaseDelay>k__BackingField: 2
   <DebutDescreaseSpeed>k__BackingField: 0.15

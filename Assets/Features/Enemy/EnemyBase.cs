@@ -97,7 +97,7 @@ namespace Entity {
 
 			if (mag <= Setting.OutRange)
 				return -1;
-			var v = 0.25f;
+			var v = 0.55f;
 			if (angle <= 0.5f)
 				v *= 1.3f;
 			if (player.IsCrouching)
@@ -108,7 +108,7 @@ namespace Entity {
 		private void DebutUpdate() {
 			var delta = DebutDelta();
 			if (delta <= -1f) {
-				InGameManager.Instance.GameOver();
+				KillPlayer();
 				return;
 			}
 			if (delta == 0) {
@@ -122,9 +122,15 @@ namespace Entity {
 			}
 
 			_prevDebut = delta;
-			Debut = Math.Min(1, Debut + Time.deltaTime * delta);
+			Debut = Math.Min(1.1f, Debut + Time.deltaTime * delta);
+			if(Debut <= 1)
+				KillPlayer();
 		}
 
+		private void KillPlayer() {
+			
+		}
+		
 		private void DebutRegister(Vector3 pPos) {
 			if (!_hasReaction) return;
 			DebutPoint = pPos;

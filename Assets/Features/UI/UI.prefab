@@ -697,6 +697,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Features.UI.UIManager
   <Interaction>k__BackingField: {fileID: 6129249950441890735}
   <Serif>k__BackingField: {fileID: 7300983543416032608}
+  <Aim>k__BackingField: {fileID: 5198371598530083880}
   <ClickToRestart>k__BackingField: {fileID: 7963613709821589911}
 --- !u!1 &8145640696015323803
 GameObject:
