@@ -83,7 +83,7 @@ namespace Entity {
 			var diff = player.transform.position - transform.position;
 			if (diff.y < -Player.Height || diff.y >= Setting.ViewHeight) return 0;
 			
-			var mag = diff.ToVec2().magnitude;
+			var mag = diff.ToVector2WithoutY().magnitude;
 			if (mag > Setting.ViewRange) return 0;
 			
 			var angle = Math.Abs(Vector2.SignedAngle(view.ToVector2WithoutY(), diff.ToVector2WithoutY())) / Setting.ViewAngle;
@@ -167,7 +167,7 @@ namespace Entity {
 			
 			var position = transform.position;
 
-			var physicalVelocity = Agent.velocity.ToVector2WithoutY();
+			var physicalVelocity = Agent.velocity;//.ToVector2WithoutY();
 				//(position - _prevPos) / Time.fixedDeltaTime;
 
 			_prevPos = position;

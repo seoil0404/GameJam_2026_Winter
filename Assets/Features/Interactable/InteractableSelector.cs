@@ -35,7 +35,6 @@ namespace Features.Interactable {
 			}
 
 			_object = Find(hit.transform);
-			Debug.Log(_object);
 			if (_object != null && PlayerPrefs.GetInt("InteractTutorial") ==  0) {
 				Debug.Log("sdff");
 				PlayerPrefs.SetInt("InteractTutorial", 1);
