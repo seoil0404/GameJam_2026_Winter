@@ -660,6 +660,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: JijiBeamEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 6066707231542129584, guid: 46880bec6993db647955748de1f349c6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b360667ba040fe944aa58b2aa49e240c, type: 2}
     - target: {fileID: 6492683273118183912, guid: 46880bec6993db647955748de1f349c6, type: 3}
       propertyPath: <Setting>k__BackingField
       value: 
