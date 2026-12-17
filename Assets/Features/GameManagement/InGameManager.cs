@@ -1,7 +1,6 @@
 ﻿using Extension;
 using Features.UI;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class InGameManager : MonoSingleton<InGameManager> {
 	protected override bool IsNarrowSingleton => true;
