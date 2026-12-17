@@ -47,7 +47,7 @@ namespace Features.Laser {
 				}
 
 				if (wall.layer == player) {
-					if (InGameManager.Instance.Player.IsDead) {
+					if (InGameManager.Instance.Player.IsDead || InGameManager.Instance.Player.IsSused) {
 						result[^1] += dir * 100;
 					}
 					else

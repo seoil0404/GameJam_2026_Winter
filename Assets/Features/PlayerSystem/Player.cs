@@ -132,7 +132,7 @@ public class Player : DyableBase {
 
 	private void UpdateInput() {
 
-		if (IsDead) {
+		if (IsDead || IsSused) {
 			_inputDirection = Vector2.zero;
 			_jumpRequested = false;
 			IsCrouching = false;
@@ -299,7 +299,7 @@ public class Player : DyableBase {
 	}
 
 	private void HorizontalCameraMovement() {
-		if (IsDead) return;
+		if (IsDead || IsSused) return;
 		_yaw += Input.GetAxisRaw("Mouse X") * _cameraHolder.CameraSpeed;
 		_yaw = Mathf.Repeat(_yaw, 360f);
 	}
@@ -320,8 +320,8 @@ public class Player : DyableBase {
 
 	public override void Kill() {
 
-		if (IsDead) return;
-		IsDead = true; 
+		if (IsDead || IsSused) return;
+		IsDead = true;
 		
 		DyingSerif();
 		

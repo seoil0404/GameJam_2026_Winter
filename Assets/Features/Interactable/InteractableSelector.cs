@@ -9,7 +9,7 @@ namespace Features.Interactable {
 		private InteractableObject _object;
 
 		private void Update() {
-			if (InGameManager.Instance.Player.IsDead) {
+			if (InGameManager.Instance.Player.IsDead || InGameManager.Instance.Player.IsSused) {
 				UIManager.Instance.Interaction.Show(false);
 				return;
 			}

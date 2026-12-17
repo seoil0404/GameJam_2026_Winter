@@ -54,7 +54,7 @@ public class PlayerCameraHolder : MonoBehaviour {
 
 	private void Update() {
 
-		if (Owner.IsDead) return; 
+		if (Owner.IsDead || Owner.IsSused) return; 
 
 		_pitch -= Input.GetAxisRaw("Mouse Y") * _cameraSpeed;
 

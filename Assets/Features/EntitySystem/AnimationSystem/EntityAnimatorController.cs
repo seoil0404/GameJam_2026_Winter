@@ -247,7 +247,7 @@ public class EntityAnimatorController : MonoBehaviour {
 	}
 
 	public void Surprise() {
-		_targetAnimator.SetTrigger("Surprise");
+		_targetAnimator.SetTrigger("Surprised");
 	}
 
 }

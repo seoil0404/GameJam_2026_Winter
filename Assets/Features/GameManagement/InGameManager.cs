@@ -17,7 +17,8 @@ public class InGameManager : MonoSingleton<InGameManager> {
 	}
 
 	private IEnumerator Detect() {
-		yield return null;
+		yield return new WaitForSeconds(3f);
+		SceneController.LoadScene(SceneController.CurrentScene);
 	}
 
 	private void Start() {

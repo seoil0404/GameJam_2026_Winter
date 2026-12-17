@@ -114,7 +114,7 @@ namespace Entity {
 		private void DebutUpdate() {
 			var delta = DebutDelta();
 			if (delta <= -1f) {
-				KillPlayer();
+				SusPlayer();
 				return;
 			}
 			if (delta == 0) {
@@ -129,21 +129,31 @@ namespace Entity {
 
 			_prevDebut = delta;
 			Debut = Math.Min(1.1f, Debut + Time.deltaTime * delta);
-			if(Debut >= 1 && !InGameManager.Instance.Player.IsDead)
-				KillPlayer();
+			if(Debut >= 1 && (
+				!InGameManager.Instance.Player.IsDead ||
+				!InGameManager.Instance.Player.IsSused
+			)) SusPlayer();
 		}
 
-		private void KillPlayer() {
+		private bool _isSused = false;
+		private void SusPlayer() {
+
+			if (_isSused) return;
+			_isSused = true;
 
 			Agent.enabled = false;
 			GetComponent<Rigidbody>().isKinematic = true;
-			
-			var player = InGameManager.Instance.Player;
-			var direction = (player.transform.position - transform.position).ToVector2WithoutY().normalized;
-			transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
 
+			var player = InGameManager.Instance.Player;
+			var direction = player.transform.position - transform.position;
+			direction.y = 0f;
+
+			if (direction.sqrMagnitude > 0.0001f) {
+				transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+			}
+
+			GetComponentInChildren<EnemyCameraFollower>().IsEnabled = true;
 			Animator.Surprise();
-				
 
 			InGameManager.Instance.OnDetected();
 
