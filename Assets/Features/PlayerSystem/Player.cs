@@ -1,4 +1,7 @@
 using Features.Dying;
+using Features.UI;
+using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -36,6 +39,15 @@ public class Player : DyableBase {
 
 	[SerializeField]
 	private DyingEffect _dyingEffect;
+
+	[SerializeField] 
+	private SerifData[] _dyingSerif;
+	
+	[SerializeField]
+	private float _cameraShakeDuration;
+
+	[SerializeField]
+	private float _cameraShakeForce;
 
 	private readonly RaycastHit[] _groundHits = new RaycastHit[16];
 
@@ -291,14 +303,47 @@ public class Player : DyableBase {
 		_yaw = Mathf.Repeat(_yaw, 360f);
 	}
 
+	private void DyingSerif() =>
+		UIManager.Instance.Serif.Set(_dyingSerif[Random.Range(0, _dyingSerif.Length)]);
+	
 	public override void Kill() {
+
 		if (IsDead) return;
 		IsDead = true;
+		
+		DyingSerif();	
+		
 		Instantiate(_dyingEffect, transform.position, Quaternion.identity);
 		GetComponent<PlayerRagdoll>().SetRagdoll(true);
 
 		_cameraHolder.SetCamera(false);
 		_tpCameraHolder.SetCamera(true);
+
+		StartCoroutine(CameraShake());
+		IEnumerator CameraShake() {
+
+			var effects = GetComponentsInChildren<CinemachineBasicMultiChannelPerlin>();
+
+			float duration = _cameraShakeDuration;
+
+			while (duration > 0f) {
+
+				float factor = duration / _cameraShakeDuration;
+
+				foreach (var effect in effects) {
+					effect.AmplitudeGain = _cameraShakeForce * factor;
+				}
+
+				duration -= Time.deltaTime;
+				yield return null;
+
+			}
+
+			foreach (var effect in effects) {
+				effect.AmplitudeGain = 0f;
+			}
+
+}
 
 	}
 
