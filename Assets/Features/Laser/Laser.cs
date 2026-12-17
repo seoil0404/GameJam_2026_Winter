@@ -23,6 +23,8 @@ namespace Features.Laser {
 
 			var mirror = LayerMask.NameToLayer("Mirror");
 			var glass = LayerMask.NameToLayer("Glass");
+			var player = LayerMask.NameToLayer("Player");
+			var enemy = LayerMask.NameToLayer("Enemy");
 			
 			var dir = Rotation * Vector3.forward;
 			result.Add(Pos);
@@ -39,13 +41,13 @@ namespace Features.Laser {
 				result.Add(pos);
 
 				var wall = hit.collider.gameObject;
-				if (wall.TryGetComponent<DyableBase>(out var entity)) {
-					entity.Kill();
-					return;
-				}
 				if (wall.layer == glass) {
 					pos += 0.3f * dir;
 					continue; 
+				}
+
+				if (wall.layer == enemy || wall.layer == player) {
+					FindDyable(wall.transform).Kill();
 				}
 				if (wall.layer != mirror) return;
 
@@ -57,6 +59,12 @@ namespace Features.Laser {
 			return;
 		}
 
+		public DyableBase FindDyable(Transform pT) {
+			if (pT.TryGetComponent<DyableBase>(out var compo))
+				return compo;
+			return FindDyable(pT.parent);
+		}
+		
 		public List<Vector3> Simulate(int pMaxDepth = 30) {
 			List<Vector3> result = new();
 			Simulate(result, pMaxDepth);
