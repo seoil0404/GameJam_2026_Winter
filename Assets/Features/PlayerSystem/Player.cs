@@ -34,6 +34,9 @@ public class Player : DyableBase {
 	[SerializeField, Min(0f)]
 	private float _moveOnAirSpeed = 3f;
 
+	[SerializeField]
+	private DyingEffect _dyingEffect;
+
 	private readonly RaycastHit[] _groundHits = new RaycastHit[16];
 
 	private Rigidbody _rigidbody;
@@ -291,6 +294,7 @@ public class Player : DyableBase {
 	public override void Kill() {
 		if (IsDead) return;
 		IsDead = true;
+		Instantiate(_dyingEffect, transform.position, Quaternion.identity);
 		GetComponent<PlayerRagdoll>().SetRagdoll(true);
 
 		_cameraHolder.SetCamera(false);

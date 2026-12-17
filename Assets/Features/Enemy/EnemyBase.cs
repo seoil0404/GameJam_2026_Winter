@@ -31,6 +31,7 @@ namespace Entity {
 		[SerializeField] private bool _lockStateChange = false; 
 		[SerializeField] private List<Point> _points;
 		[SerializeField] private bool _hasReaction;
+		[SerializeField] private DyingEffect _dyingEffect;
 		private float _debutStamp; 
 		private float _prevDebut; 
 		private Vector3 _prevPos; 
@@ -240,6 +241,7 @@ namespace Entity {
 		}
 #endif
 		public override void Kill() {
+			Instantiate(_dyingEffect, transform.position, Quaternion.identity);
 			Destroy(gameObject);
 		}
 	}
