@@ -170,6 +170,7 @@ MonoBehaviour:
   _groundCheckDistance: 0.2
   _maximumGroundAngle: 60
   _moveOnAirSpeed: 3
+  _dyingEffect: {fileID: 5457919288052384340, guid: 2d49ac4dcdac52a4fad45362b9a5cc09, type: 3}
 --- !u!54 &4280869633316504848
 Rigidbody:
   m_ObjectHideFlags: 0
